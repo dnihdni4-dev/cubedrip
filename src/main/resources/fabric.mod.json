@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "cubedrip",
+  "version": "${version}",
+  "name": "CubeDrip Cosmetics",
+  "description": "3D kockás sapkák, kardkinézetek, hát-kiegészítők, aurák, saját táncok és mentett kinézetek — inventory stílusú menüvel. K = menü, B = tánckerék.",
+  "authors": ["CubeDrip"],
+  "license": "MIT",
+  "icon": "assets/cubedrip/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.cubedrip.CubeDrip"],
+    "client": ["com.cubedrip.client.CubeDripClient"]
+  },
+  "mixins": ["cubedrip.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
