@@ -4,8 +4,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Az összes 3D kockás modell. Fejfedők: fej-térben (fej: x -4..4, y -8..0, z -4..4, előre = -Z).
- * Hát-kiegészítők: test-térben (test: x -4..4, y 0..12, z -2..2, hát = +Z).
+ * GENERÁLT FÁJL (gen/models.py) - az összes 3D kockás modell.
+ * Fejfedők fej-térben (fej: x -4..4, y -8..0, z -4..4, előre = -Z),
+ * hát-kiegészítők test-térben (test: x -4..4, y 0..12, z -2..2, hát = +Z).
+ * Animációk: c = AnimCtx (fizika: c.swing, c.roll, c.bounce; járás: c.step(); idő: c.sin()).
  */
 public final class CosmeticModels {
 
@@ -15,258 +17,974 @@ public final class CosmeticModels {
         return MODELS.get(id);
     }
 
-    // szín segéd
-    private static final int WHITE = 0xFFF4F4F4, RED = 0xFFD42A2A, DARK_RED = 0xFFA81C1C,
-            GOLD = 0xFFF5C542, DARK_GOLD = 0xFFD39B1F, BLACK = 0xFF1E1E24, GREEN = 0xFF1F7A3A,
-            BROWN = 0xFF7A4E24;
-
     static {
-        // ================================================================= FEJFEDŐK
-        MODELS.put("santa_hat", new VoxelModel()
-                .box(-4.6f, -9.4f, -4.6f, 4.6f, -7.4f, 4.6f, WHITE)          // szőrme karima
-                .box(-4.1f, -11.4f, -4.1f, 4.1f, -9.4f, 4.1f, RED)
-                .box(-3.3f, -13.1f, -3.0f, 3.3f, -11.4f, 3.7f, RED)
-                .box(-2.5f, -14.6f, -1.6f, 2.5f, -13.1f, 4.0f, DARK_RED)
-                .part(0, -14.6f, 3.2f, (t, l, o) -> {                        // lelógó csúcs, enyhén leng
-                    o[0] = (float) Math.sin(t * 0.08f) * 4f + l * 25f;
-                })
-                .box(-1.7f, -15.8f, 1.0f, 1.7f, -14.6f, 5.0f, RED)
-                .box(-1.2f, -15.6f, 5.0f, 1.2f, -13.4f, 6.8f, DARK_RED)
-                .box(-1.6f, -13.6f, 6.0f, 1.6f, -10.4f, 9.2f, WHITE));      // pompon
-
-        VoxelModel tree = new VoxelModel()
-                .box(-4.5f, -9.0f, -4.5f, 4.5f, -7.6f, 4.5f, 0xFF7B4A22)     // törzs/talp
-                .box(-4.2f, -11.0f, -4.2f, 4.2f, -9.0f, 4.2f, GREEN)
-                .box(-3.3f, -13.0f, -3.3f, 3.3f, -11.0f, 3.3f, 0xFF248A43)
-                .box(-2.4f, -15.0f, -2.4f, 2.4f, -13.0f, 2.4f, GREEN)
-                .box(-1.4f, -17.0f, -1.4f, 1.4f, -15.0f, 1.4f, 0xFF248A43)
-                // díszek (világítanak)
-                .glow(-4.6f, -10.4f, -3.0f, -4.0f, -9.6f, -2.2f, 0xFFFF3B3B)
-                .glow(3.0f, -10.6f, -4.6f, 3.8f, -9.8f, -4.0f, 0xFF4FA3FF)
-                .glow(4.0f, -10.4f, 1.6f, 4.6f, -9.6f, 2.4f, 0xFFFFD84A)
-                .glow(-1.0f, -12.4f, -3.7f, -0.2f, -11.6f, -3.1f, 0xFFFFD84A)
-                .glow(-3.7f, -12.6f, 1.0f, -3.1f, -11.8f, 1.8f, 0xFF4FA3FF)
-                .glow(1.2f, -14.4f, -2.8f, 2.0f, -13.6f, -2.2f, 0xFFFF3B3B)
-                .glow(-0.4f, -11.2f, 3.6f, 0.4f, -10.4f, 4.4f, 0xFFFF3B3B);
-        tree.part(0, -18.0f, 0, (t, l, o) -> {                               // forgó csillag
-            o[1] = t * 3f;
-            o[4] = (float) Math.sin(t * 0.1f) * 0.3f;
-        })
-                .glow(-1.4f, -18.6f, -0.4f, 1.4f, -17.4f, 0.4f, GOLD)
-                .glow(-0.6f, -19.6f, -0.4f, 0.6f, -16.8f, 0.4f, GOLD)
-                .glow(-0.4f, -18.4f, -1.0f, 0.4f, -17.6f, 1.0f, 0xFFFFF3A0);
-        MODELS.put("xmas_tree_hat", tree);
-
-        MODELS.put("reindeer_antlers", new VoxelModel()
-                .mirror(-3.6f, -10.0f, -0.5f, -2.4f, -8.0f, 0.5f, 0xFF6B4423)
-                .mirror(-5.0f, -12.0f, -0.5f, -3.0f, -10.0f, 0.5f, 0xFF7A5030)
-                .mirror(-6.2f, -14.4f, -0.5f, -5.0f, -11.4f, 0.5f, 0xFF6B4423)
-                .mirror(-4.2f, -14.0f, -0.5f, -3.2f, -12.0f, 0.5f, 0xFF7A5030)
-                .mirror(-7.8f, -13.2f, -0.5f, -6.2f, -12.2f, 0.5f, 0xFF7A5030)
-                .mirror(-6.0f, -15.4f, -0.5f, -5.2f, -14.4f, 0.5f, 0xFF8A6040)
-                .glow(-1.0f, -3.4f, -5.0f, 1.0f, -1.6f, -4.1f, 0xFFFF2424));    // Rudolf orr
-
-        MODELS.put("beanie", new VoxelModel()
-                .box(-4.6f, -9.4f, -4.6f, 4.6f, -6.8f, 4.6f, 0xFFE8E0D0)
-                .box(-4.3f, -10.8f, -4.3f, 4.3f, -9.4f, 4.3f, 0xFFCC3333)
-                .box(-3.6f, -11.8f, -3.6f, 3.6f, -10.8f, 3.6f, 0xFF2E8B57)
-                .box(-2.6f, -12.4f, -2.6f, 2.6f, -11.8f, 2.6f, 0xFFCC3333)
-                .box(-1.5f, -14.4f, -1.5f, 1.5f, -12.4f, 1.5f, WHITE));
-
-        MODELS.put("top_hat", new VoxelModel()
-                .box(-6.5f, -9.0f, -6.5f, 6.5f, -8.2f, 6.5f, BLACK)
-                .box(-3.8f, -10.8f, -3.8f, 3.8f, -9.0f, 3.8f, 0xFFB3202A)
-                .box(-3.7f, -17.0f, -3.7f, 3.7f, -10.8f, 3.7f, 0xFF26262E)
-                .box(-3.8f, -17.2f, -3.8f, 3.8f, -16.6f, 3.8f, 0xFF30303A));
-
-        VoxelModel crown = new VoxelModel()
-                .box(-4.0f, -10.4f, -4.0f, 4.0f, -9.4f, 4.0f, 0xFF9B1B30)       // bársony
-                .box(-4.7f, -10.0f, -4.7f, 4.7f, -8.0f, 4.7f, GOLD);
-        float[] pos = {-3.7f, 0f, 3.7f};
-        for (float p : pos) {
-            float h = p == 0 ? 3.2f : 2.4f;
-            crown.box(p - 0.7f, -10f - h, -4.7f, p + 0.7f, -10f, -3.9f, DARK_GOLD)   // eleje
-                    .box(p - 0.7f, -10f - h, 3.9f, p + 0.7f, -10f, 4.7f, DARK_GOLD)   // hátulja
-                    .box(-4.7f, -10f - h, p - 0.7f, -3.9f, -10f, p + 0.7f, DARK_GOLD) // bal
-                    .box(3.9f, -10f - h, p - 0.7f, 4.7f, -10f, p + 0.7f, DARK_GOLD);  // jobb
-        }
-        crown.glow(-0.8f, -9.6f, -5.0f, 0.8f, -8.4f, -4.6f, 0xFFE0115F)
-                .glow(-3.2f, -9.4f, -4.9f, -2.2f, -8.6f, -4.6f, 0xFF1E88E5)
-                .glow(2.2f, -9.4f, -4.9f, 3.2f, -8.6f, -4.6f, 0xFF43A047)
-                .glow(-0.6f, -13.6f, -4.9f, 0.6f, -12.4f, -4.5f, 0xFFE0115F);
-        MODELS.put("crown", crown);
-
-        VoxelModel party = new VoxelModel();
-        party.part(0, -8f, 0, (t, l, o) -> o[2] = 8f)
-                .box(-3.6f, -10.0f, -3.6f, 3.6f, -8.2f, 3.6f, 0xFFFF5FA2)
-                .box(-2.8f, -11.8f, -2.8f, 2.8f, -10.0f, 2.8f, 0xFFFFD23F)
-                .box(-2.0f, -13.6f, -2.0f, 2.0f, -11.8f, 2.0f, 0xFF3FD0FF)
-                .box(-1.2f, -15.2f, -1.2f, 1.2f, -13.6f, 1.2f, 0xFFFF5FA2)
-                .box(-0.6f, -16.4f, -0.6f, 0.6f, -15.2f, 0.6f, 0xFFFFD23F)
-                .glow(-1.0f, -17.8f, -1.0f, 1.0f, -16.2f, 1.0f, 0xFFFFFFFF);
-        MODELS.put("party_hat", party);
-
-        VoxelModel wizard = new VoxelModel()
-                .box(-7.0f, -9.0f, -7.0f, 7.0f, -8.2f, 7.0f, 0xFF3E2475)
-                .box(-4.0f, -11.4f, -4.0f, 4.0f, -9.0f, 4.0f, 0xFF4B2C8A)
-                .box(-4.1f, -10.0f, -4.1f, 4.1f, -9.2f, 4.1f, GOLD)
-                .box(-3.2f, -13.8f, -2.9f, 3.2f, -11.4f, 3.3f, 0xFF4B2C8A)
-                .box(-2.4f, -16.0f, -1.6f, 2.4f, -13.8f, 3.0f, 0xFF55339A);
-        wizard.part(0, -16f, 1.2f, (t, l, o) -> o[0] = -12f - (float) Math.sin(t * 0.07f) * 4f - l * 15f)
-                .box(-1.6f, -18.4f, -0.4f, 1.6f, -16.0f, 2.8f, 0xFF4B2C8A)
-                .box(-1.0f, -20.2f, 0.2f, 1.0f, -18.4f, 2.2f, 0xFF55339A)
-                .glow(-0.5f, -21.0f, 0.7f, 0.5f, -20.2f, 1.7f, 0xFFFFE680);
-        wizard.part(0, 0, 0, null)
-                .glow(-2.0f, -12.8f, -3.1f, -1.0f, -11.8f, -2.8f, 0xFFFFE680)
-                .glow(1.4f, -13.4f, -3.0f, 2.2f, -12.6f, -2.8f, 0xFFFFE680)
-                .glow(-0.4f, -15.4f, -1.8f, 0.4f, -14.6f, -1.5f, 0xFFFFE680)
-                .glow(3.3f, -12.4f, 0.0f, 3.5f, -11.6f, 0.8f, 0xFFFFE680);
-        MODELS.put("wizard_hat", wizard);
-
-        MODELS.put("viking_helmet", new VoxelModel()
-                .box(-4.7f, -9.2f, -4.7f, 4.7f, -5.6f, 4.7f, 0xFF8E9399)
-                .box(-3.9f, -10.4f, -3.9f, 3.9f, -9.2f, 3.9f, 0xFF9AA0A6)
-                .box(-4.8f, -6.4f, -4.8f, 4.8f, -5.6f, 4.8f, 0xFF6F747A)            // perem
-                .box(-0.6f, -10.6f, -4.9f, 0.6f, -5.6f, 4.9f, 0xFF6F747A)           // gerinc
-                .box(-0.6f, -5.6f, -5.0f, 0.6f, -2.8f, -4.6f, 0xFF7C8187)           // orrvédő
-                .mirror(-6.6f, -8.6f, -1.0f, -4.7f, -7.0f, 1.0f, 0xFFEDE3C8)        // szarvak
-                .mirror(-7.9f, -10.8f, -0.8f, -6.4f, -8.2f, 0.8f, 0xFFE4D8B8)
-                .mirror(-8.5f, -12.8f, -0.6f, -7.4f, -10.6f, 0.6f, 0xFFEDE3C8)
-                .mirror(-8.3f, -14.0f, -0.4f, -7.6f, -12.8f, 0.4f, 0xFFD9CCA8));
-
-        MODELS.put("cowboy_hat", new VoxelModel()
-                .box(-7.2f, -9.0f, -6.6f, 7.2f, -8.2f, 6.6f, 0xFF8A5A2B)
-                .mirror(-7.6f, -10.4f, -6.6f, -6.6f, -9.0f, 6.6f, 0xFF8A5A2B)        // felhajtott szél
-                .box(-4.0f, -10.4f, -4.0f, 4.0f, -9.0f, 4.0f, 0xFF3B2614)            // szalag
-                .box(-3.9f, -12.8f, -3.9f, 3.9f, -10.4f, 3.9f, BROWN)
-                .mirror(-3.9f, -13.4f, -3.9f, -1.0f, -12.8f, 3.9f, BROWN));          // horpadás
-
-        MODELS.put("chef_hat", new VoxelModel()
-                .box(-4.4f, -10.2f, -4.4f, 4.4f, -7.8f, 4.4f, 0xFFF0F0F0)
-                .box(-5.0f, -15.0f, -5.0f, 5.0f, -10.2f, 5.0f, 0xFFFFFFFF)
-                .box(-4.0f, -16.0f, -4.0f, 4.0f, -15.0f, 4.0f, 0xFFFAFAFA)
-                .box(-5.2f, -14.0f, -2.0f, 5.2f, -11.0f, 2.0f, 0xFFF6F6F6));
-
-        VoxelModel prop = new VoxelModel()
-                .box(-4.5f, -9.6f, -4.5f, 0f, -7.6f, 0f, 0xFFE53935)
-                .box(0f, -9.6f, -4.5f, 4.5f, -7.6f, 0f, 0xFFFDD835)
-                .box(-4.5f, -9.6f, 0f, 0f, -7.6f, 4.5f, 0xFF43A047)
-                .box(0f, -9.6f, 0f, 4.5f, -7.6f, 4.5f, 0xFF1E88E5)
-                .box(-4.0f, -8.2f, -7.4f, 4.0f, -7.6f, -4.5f, 0xFF1E88E5)            // ellenző
-                .box(-0.4f, -11.0f, -0.4f, 0.4f, -9.6f, 0.4f, 0xFF616161);
-        prop.part(0, -11.0f, 0, (t, l, o) -> o[1] = t * 45f)
-                .box(-5.5f, -11.5f, -0.7f, 5.5f, -10.9f, 0.7f, 0xFFE53935)
-                .box(-0.7f, -11.6f, -0.7f, 0.7f, -10.8f, 0.7f, 0xFFFDD835);
-        MODELS.put("propeller_cap", prop);
-
-        VoxelModel halo = new VoxelModel();
-        halo.part(0, -12f, 0, (t, l, o) -> {
-            o[4] = (float) Math.sin(t * 0.1f) * 0.7f;
-            o[1] = t * 1.5f;
-        })
-                .glow(-4.0f, -12.4f, -4.0f, 4.0f, -11.6f, -3.0f, 0xFFFFE680)
-                .glow(-4.0f, -12.4f, 3.0f, 4.0f, -11.6f, 4.0f, 0xFFFFE680)
-                .glow(-4.0f, -12.4f, -3.0f, -3.0f, -11.6f, 3.0f, 0xFFFFD84A)
-                .glow(3.0f, -12.4f, -3.0f, 4.0f, -11.6f, 3.0f, 0xFFFFD84A);
-        MODELS.put("halo", halo);
-
-        MODELS.put("cat_ears", new VoxelModel()
-                .mirror(-4.2f, -10.4f, -1.6f, -1.6f, -8.2f, 0.2f, 0xFF2A2A2A)
-                .mirror(-3.6f, -11.6f, -1.4f, -2.2f, -10.4f, 0.0f, 0xFF2A2A2A)
-                .mirror(-3.6f, -10.2f, -1.8f, -2.2f, -8.4f, -1.5f, 0xFFF48FB1));
-
-        MODELS.put("headphones", new VoxelModel()
-                .box(-4.6f, -9.4f, -1.0f, 4.6f, -8.4f, 1.0f, 0xFF303030)
-                .mirror(-5.2f, -9.4f, -1.0f, -4.6f, -6.0f, 1.0f, 0xFF303030)
-                .mirror(-6.0f, -6.6f, -2.2f, -4.4f, -2.2f, 2.2f, 0xFFE0405A)
-                .mirror(-5.4f, -6.0f, -1.6f, -4.4f, -2.8f, 1.6f, 0xFF262626)
-                .mirrorGlow(-6.1f, -5.0f, -0.6f, -5.9f, -3.8f, 0.6f, 0xFF4DF0FF));
-
-        // ================================================================= HÁT
-        MODELS.put("backpack", new VoxelModel()
-                .box(-3.5f, 1.0f, 2.0f, 3.5f, 10.0f, 5.0f, 0xFF8B5A2B)
-                .box(-3.7f, 0.8f, 1.9f, 3.7f, 4.0f, 5.3f, 0xFF6E4420)               // fedél
-                .box(-0.6f, 3.4f, 5.2f, 0.6f, 4.6f, 5.5f, GOLD)                     // csat
-                .box(-2.5f, 6.0f, 5.0f, 2.5f, 9.0f, 6.2f, 0xFF7A4E24)               // zseb
-                .mirror(-3.2f, 0.0f, -2.3f, -2.2f, 8.0f, -2.0f, 0xFF4A2E14)         // pántok elöl
-                .mirror(-3.2f, -0.2f, -2.3f, -2.2f, 0.6f, 2.0f, 0xFF4A2E14));       // pánt a vállon
-
-        MODELS.put("angel_wings", wings(0xFFFFFFFF, 0xFFE8EEF5, 0xFFDCE3EC, 0.09f, 14f));
-        MODELS.put("dragon_wings", dragonWings());
-
-        MODELS.put("santa_sack", new VoxelModel()
-                .box(-4.0f, 0.5f, 2.2f, 3.2f, 9.5f, 7.0f, 0xFFB22222)
-                .box(-3.4f, 9.5f, 2.6f, 2.6f, 10.5f, 6.4f, 0xFF9A1C1C)
-                .box(-1.5f, -0.8f, 3.4f, 1.3f, 0.6f, 5.8f, 0xFFD9B65C)              // kötél
-                .box(-3.2f, -3.2f, 3.0f, -0.4f, -0.4f, 5.8f, 0xFF2E7D32)            // ajándék 1
-                .box(-1.95f, -3.3f, 2.9f, -1.65f, -0.4f, 5.9f, 0xFFE53935)
-                .box(0.2f, -3.8f, 3.6f, 3.0f, -0.6f, 6.4f, 0xFF1E88E5)              // ajándék 2
-                .box(0.2f, -2.35f, 3.5f, 3.0f, -2.05f, 6.5f, GOLD)
-                .box(-4.2f, 0.0f, -2.3f, -3.0f, 10.0f, -2.0f, 0xFF6E4420));         // pánt
-
-        VoxelModel jet = new VoxelModel()
-                .box(-3.6f, 1.0f, 2.0f, -0.4f, 10.0f, 5.2f, 0xFFB0B5BC)
-                .box(0.4f, 1.0f, 2.0f, 3.6f, 10.0f, 5.2f, 0xFFB0B5BC)
-                .box(-0.4f, 3.0f, 2.4f, 0.4f, 8.0f, 4.6f, 0xFF6F747A)
-                .box(-3.6f, 0.0f, 2.0f, -0.4f, 1.0f, 5.2f, 0xFFE53935)
-                .box(0.4f, 0.0f, 2.0f, 3.6f, 1.0f, 5.2f, 0xFFE53935)
-                .box(-3.0f, 10.0f, 2.6f, -1.0f, 11.6f, 4.6f, 0xFF4A4E54)
-                .box(1.0f, 10.0f, 2.6f, 3.0f, 11.6f, 4.6f, 0xFF4A4E54)
-                .glow(-2.4f, 4.0f, 5.2f, -1.6f, 5.0f, 5.4f, 0xFF4DF0FF);
-        jet.part(0, 11.6f, 3.6f, (t, l, o) -> o[4] = (float) Math.sin(t * 2.3f) * 0.35f)
-                .glow(-2.6f, 11.6f, 2.8f, -1.4f, 13.8f, 4.4f, 0xFFFF9A1F)
-                .glow(1.4f, 11.6f, 2.8f, 2.6f, 13.8f, 4.4f, 0xFFFF9A1F)
-                .glow(-2.3f, 13.8f, 3.1f, -1.7f, 15.0f, 4.1f, 0xFFFFE25A)
-                .glow(1.7f, 13.8f, 3.1f, 2.3f, 15.0f, 4.1f, 0xFFFFE25A);
-        MODELS.put("jetpack", jet);
-
-        VoxelModel cape = new VoxelModel()
-                .box(-5.0f, -0.6f, 1.6f, 5.0f, 1.4f, 3.4f, 0xFFF5F5F5)              // szőrme gallér
-                .box(-3.0f, 0.2f, 3.4f, -2.2f, 1.0f, 3.5f, 0xFF1E1E1E)
-                .box(1.0f, 0.2f, 3.4f, 1.8f, 1.0f, 3.5f, 0xFF1E1E1E);
-        cape.part(0, 0.6f, 2.4f, (t, l, o) -> o[0] = 6f + Math.min(l, 1f) * 55f + (float) Math.sin(t * 0.09f) * 2f)
-                .box(-5.0f, 0.6f, 2.0f, 5.0f, 16.0f, 3.0f, 0xFF8E1B2A)
-                .box(-5.1f, 0.6f, 1.95f, -4.3f, 16.0f, 3.05f, GOLD)
-                .box(4.3f, 0.6f, 1.95f, 5.1f, 16.0f, 3.05f, GOLD)
-                .box(-5.1f, 15.2f, 1.95f, 5.1f, 16.1f, 3.05f, GOLD)
-                .box(-1.0f, 6.0f, 2.95f, 1.0f, 8.0f, 3.1f, GOLD);
-        MODELS.put("royal_cape", cape);
+        hats();
+        backs();
+        clothes();
     }
 
-    private static VoxelModel wings(int c1, int c2, int c3, float speed, float amp) {
-        VoxelModel m = new VoxelModel();
-        // jobb szárny (-X oldal)
-        m.part(-1.5f, 3f, 2.4f, (t, l, o) -> o[1] = 28f + (float) Math.sin(t * speed) * amp)
-                .box(-9.0f, 0.5f, 2.0f, -1.5f, 3.5f, 3.0f, c1)
-                .box(-11.0f, 3.5f, 2.1f, -2.0f, 6.5f, 2.9f, c2)
-                .box(-9.5f, 6.5f, 2.2f, -2.0f, 9.5f, 2.8f, c1)
-                .box(-7.0f, 9.5f, 2.3f, -2.5f, 12.5f, 2.7f, c3)
-                .box(-12.0f, 1.5f, 2.2f, -9.0f, 4.5f, 2.8f, c3);
-        // bal szárny (+X oldal)
-        m.part(1.5f, 3f, 2.4f, (t, l, o) -> o[1] = -28f - (float) Math.sin(t * speed) * amp)
-                .box(1.5f, 0.5f, 2.0f, 9.0f, 3.5f, 3.0f, c1)
-                .box(2.0f, 3.5f, 2.1f, 11.0f, 6.5f, 2.9f, c2)
-                .box(2.0f, 6.5f, 2.2f, 9.5f, 9.5f, 2.8f, c1)
-                .box(2.5f, 9.5f, 2.3f, 7.0f, 12.5f, 2.7f, c3)
-                .box(9.0f, 1.5f, 2.2f, 12.0f, 4.5f, 2.8f, c3);
-        return m;
+    /** Ruházat részei csontonként: 0 fej, 1 test, 2 jobb kar, 3 bal kar, 4 jobb láb, 5 bal láb. */
+    private static final Map<String, VoxelModel[]> CLOTHES = new HashMap<>();
+
+    public static VoxelModel[] clothes(String id) {
+        return CLOTHES.get(id);
     }
 
-    private static VoxelModel dragonWings() {
-        int bone = 0xFF2B1010, mem1 = 0xFF7A1E1E, mem2 = 0xFF8E2626, claw = 0xFFE8DCC0;
-        VoxelModel m = new VoxelModel();
-        for (int side = -1; side <= 1; side += 2) {
-            final int s = side;
-            m.part(1.5f * s, 2f, 2.4f, (t, l, o) -> o[1] = -s * (24f + (float) Math.sin(t * 0.16f) * 20f));
-            m.box(s * 1.5f, 0.0f, 2.0f, s * 12.0f, 1.2f, 3.0f, bone)
-                    .box(s * 11.0f, -1.2f, 2.0f, s * 12.4f, 0.0f, 3.0f, claw)
-                    .box(s * 1.5f, 1.2f, 2.3f, s * 5.0f, 8.0f, 2.7f, mem1)
-                    .box(s * 5.0f, 1.2f, 2.3f, s * 8.5f, 11.0f, 2.7f, mem2)
-                    .box(s * 8.5f, 1.2f, 2.3f, s * 11.8f, 7.5f, 2.7f, mem1)
-                    .box(s * 4.8f, 1.2f, 2.2f, s * 5.2f, 11.0f, 2.8f, bone)
-                    .box(s * 8.3f, 1.2f, 2.2f, s * 8.7f, 11.6f, 2.8f, bone);
-        }
-        return m;
+    private static void hats() {
+        VoxelModel m_santa_hat = new VoxelModel();
+        m_santa_hat.box(-4.7f, -9.5f, -4.7f, 4.7f, -7.3f, 4.7f, 0xFFF6F6F6);
+        m_santa_hat.box(-4.9f, -9.8f, -5.1f, -2.9f, -7.1f, -4.5f, 0xFFE6E6EA);
+        m_santa_hat.box(-4.9f, -9.5f, 4.5f, -2.9f, -7.1f, 5.1f, 0xFFE6E6EA);
+        m_santa_hat.box(-5.1f, -9.8f, -4.9f, -4.5f, -7.1f, -2.9f, 0xFFE6E6EA);
+        m_santa_hat.box(4.5f, -9.5f, -4.9f, 5.1f, -7.1f, -2.9f, 0xFFE6E6EA);
+        m_santa_hat.box(-3f, -9.5f, -5.1f, -1f, -7.1f, -4.5f, 0xFFFFFFFF);
+        m_santa_hat.box(-3f, -9.8f, 4.5f, -1f, -7.1f, 5.1f, 0xFFFFFFFF);
+        m_santa_hat.box(-5.1f, -9.5f, -3f, -4.5f, -7.1f, -1f, 0xFFFFFFFF);
+        m_santa_hat.box(4.5f, -9.8f, -3f, 5.1f, -7.1f, -1f, 0xFFFFFFFF);
+        m_santa_hat.box(-1f, -9.8f, -5.1f, 1f, -7.1f, -4.5f, 0xFFE6E6EA);
+        m_santa_hat.box(-1f, -9.5f, 4.5f, 1f, -7.1f, 5.1f, 0xFFE6E6EA);
+        m_santa_hat.box(-5.1f, -9.8f, -1f, -4.5f, -7.1f, 1f, 0xFFE6E6EA);
+        m_santa_hat.box(4.5f, -9.5f, -1f, 5.1f, -7.1f, 1f, 0xFFE6E6EA);
+        m_santa_hat.box(1f, -9.5f, -5.1f, 3f, -7.1f, -4.5f, 0xFFFFFFFF);
+        m_santa_hat.box(1f, -9.8f, 4.5f, 3f, -7.1f, 5.1f, 0xFFFFFFFF);
+        m_santa_hat.box(-5.1f, -9.5f, 1f, -4.5f, -7.1f, 3f, 0xFFFFFFFF);
+        m_santa_hat.box(4.5f, -9.8f, 1f, 5.1f, -7.1f, 3f, 0xFFFFFFFF);
+        m_santa_hat.box(2.9f, -9.8f, -5.1f, 4.9f, -7.1f, -4.5f, 0xFFE6E6EA);
+        m_santa_hat.box(2.9f, -9.5f, 4.5f, 4.9f, -7.1f, 5.1f, 0xFFE6E6EA);
+        m_santa_hat.box(-5.1f, -9.8f, 2.9f, -4.5f, -7.1f, 4.9f, 0xFFE6E6EA);
+        m_santa_hat.box(4.5f, -9.5f, 2.9f, 5.1f, -7.1f, 4.9f, 0xFFE6E6EA);
+        m_santa_hat.box(-4.2f, -11.5f, -4.2f, 4.2f, -9.5f, 4.2f, 0xFFD42A2A);
+        m_santa_hat.box(-4.25f, -10.3f, -4.25f, 4.25f, -10f, 4.25f, 0xFFB51F22);
+        m_santa_hat.box(-3.5f, -13f, -3.2f, 3.5f, -11.5f, 3.9f, 0xFFE8473F);
+        m_santa_hat.child(0f, -13f, 0.6f, (c, o) -> { o[0] = (float) (-4 + c.swing*0.3 + c.bounce*0.3 - c.headPitch*0.24 + c.step()*1.20 + c.sin(0.07)*0.0); o[2] = (float) (c.roll*0.3); });
+        m_santa_hat.box(-2.8f, -14.5f, -2.2f, 2.8f, -13f, 3.6f, 0xFFD42A2A);
+        m_santa_hat.child(0f, -14.3f, 1.8f, (c, o) -> { o[0] = (float) (-14 + c.swing*0.32 + c.bounce*0.32 - c.headPitch*0.26 + c.step()*1.28 + c.sin(0.07)*3); o[2] = (float) (c.roll*0.32); });
+        m_santa_hat.box(-2.1f, -15.8f, -0.4f, 2.1f, -14.3f, 4.2f, 0xFFB51F22);
+        m_santa_hat.child(0f, -15.3f, 4f, (c, o) -> { o[0] = (float) (-30 + c.swing*0.38 + c.bounce*0.38 - c.headPitch*0.30 + c.step()*1.52 + c.sin(0.07)*4); o[2] = (float) (c.roll*0.38); });
+        m_santa_hat.box(-1.5f, -16f, 3.2f, 1.5f, -14.7f, 6.6f, 0xFFD42A2A);
+        m_santa_hat.box(-1f, -15.6f, 6.4f, 1f, -14.4f, 8.2f, 0xFFE8473F);
+        m_santa_hat.child(0f, -15f, 8.2f, (c, o) -> { o[0] = (float) (c.swing*0.2 + c.bounce*0.3); o[6] = (float) (c.bounce*0.004); });
+        m_santa_hat.box(-1.7f, -16.19f, 8.21f, 1.7f, -13.81f, 10.59f, 0xFFFFFFFF);
+        m_santa_hat.box(-1.19f, -16.7f, 8.21f, 1.19f, -13.3f, 10.59f, 0xFFE6E6EA);
+        m_santa_hat.box(-1.19f, -16.19f, 7.7f, 1.19f, -13.81f, 11.1f, 0xFFFFFFFF);
+        m_santa_hat.end();
+        m_santa_hat.end();
+        m_santa_hat.end();
+        m_santa_hat.end();
+        MODELS.put("santa_hat", m_santa_hat);
+
+        VoxelModel m_xmas_tree_hat = new VoxelModel();
+        m_xmas_tree_hat.box(-4.6f, -9f, -4.6f, 4.6f, -7.4f, 4.6f, 0xFF7B4A22);
+        m_xmas_tree_hat.box(-4.3f, -11f, -4.3f, 4.3f, -9f, 4.3f, 0xFF1F7A3A);
+        m_xmas_tree_hat.box(-3.4f, -13f, -3.4f, 3.4f, -11f, 3.4f, 0xFF2A9A4B);
+        m_xmas_tree_hat.box(-2.5f, -15f, -2.5f, 2.5f, -13f, 2.5f, 0xFF1F7A3A);
+        m_xmas_tree_hat.box(-1.5f, -17f, -1.5f, 1.5f, -15f, 1.5f, 0xFF2A9A4B);
+        m_xmas_tree_hat.box(-4.4f, -9.9f, -4.4f, 4.4f, -9.3f, -4.2f, 0xFFF5C542);
+        m_xmas_tree_hat.box(4.2f, -10.7f, -4.4f, 4.4f, -10.1f, 4.4f, 0xFFF5C542);
+        m_xmas_tree_hat.box(-3.5f, -11.9f, 3.3f, 3.5f, -11.3f, 3.5f, 0xFFF5C542);
+        m_xmas_tree_hat.box(-3.5f, -12.5f, -3.5f, -3.3f, -11.9f, 3.5f, 0xFFF5C542);
+        m_xmas_tree_hat.box(-2.6f, -13.9f, -2.6f, 2.6f, -13.3f, -2.4f, 0xFFF5C542);
+        m_xmas_tree_hat.box(2.4f, -14.5f, -2.6f, 2.6f, -13.9f, 2.6f, 0xFFF5C542);
+        m_xmas_tree_hat.glow(-4.95f, -10.65f, -2.95f, -4.05f, -9.75f, -2.05f, 0xFFFF3B3B);
+        m_xmas_tree_hat.glow(3.15f, -10.45f, -4.95f, 4.05f, -9.55f, -4.05f, 0xFF4FA3FF);
+        m_xmas_tree_hat.glow(4.05f, -10.85f, 1.55f, 4.95f, -9.95f, 2.45f, 0xFFFFD84A);
+        m_xmas_tree_hat.glow(-1.05f, -12.55f, -4.05f, -0.15f, -11.65f, -3.15f, 0xFFFFD84A);
+        m_xmas_tree_hat.glow(-4.05f, -12.75f, 0.95f, -3.15f, -11.85f, 1.85f, 0xFF4FA3FF);
+        m_xmas_tree_hat.glow(1.15f, -14.45f, -3.15f, 2.05f, -13.55f, -2.25f, 0xFFFF3B3B);
+        m_xmas_tree_hat.glow(-0.65f, -10.85f, 4.05f, 0.25f, -9.95f, 4.95f, 0xFFFF3B3B);
+        m_xmas_tree_hat.glow(2.25f, -14.45f, 0.75f, 3.15f, -13.55f, 1.65f, 0xFF7CFF6B);
+        m_xmas_tree_hat.glow(-2.05f, -16.45f, -2.05f, -1.15f, -15.55f, -1.15f, 0xFF4FA3FF);
+        m_xmas_tree_hat.child(0f, -18f, 0f, (c, o) -> { o[1] = (float) (c.time*3); o[4] = (float) (c.sin(0.1)*0.3); o[6] = (float) (c.sin(0.2)*0.06); });
+        m_xmas_tree_hat.glow(-1.6f, -18.5f, -0.4f, 1.6f, -17.5f, 0.4f, 0xFFF5C542);
+        m_xmas_tree_hat.glow(-0.5f, -19.8f, -0.4f, 0.5f, -16.4f, 0.4f, 0xFFF5C542);
+        m_xmas_tree_hat.glow(-0.9f, -18.9f, -0.45f, 0.9f, -17.1f, 0.45f, 0xFFFFE27A);
+        m_xmas_tree_hat.end();
+        MODELS.put("xmas_tree_hat", m_xmas_tree_hat);
+
+        VoxelModel m_reindeer_antlers = new VoxelModel();
+        m_reindeer_antlers.child(0f, -8f, 0f, (c, o) -> { o[0] = (float) (c.step()*2 + c.bounce*0.08); o[2] = (float) (c.roll*0.15); });
+        m_reindeer_antlers.box(-3.6f, -10f, -0.6f, -2.4f, -7.8f, 0.6f, 0xFF6B4423);
+        m_reindeer_antlers.box(-4.6f, -12f, -0.55f, -3f, -10f, 0.55f, 0xFF86593A);
+        m_reindeer_antlers.box(-5.4f, -14.6f, -0.5f, -4.2f, -11.6f, 0.5f, 0xFF6B4423);
+        m_reindeer_antlers.box(-3.8f, -14.2f, -0.45f, -2.8f, -12f, 0.45f, 0xFF86593A);
+        m_reindeer_antlers.box(-7.2f, -13.4f, -0.45f, -5.4f, -12.4f, 0.45f, 0xFF86593A);
+        m_reindeer_antlers.box(-7.4f, -15f, -0.4f, -6.6f, -13.4f, 0.4f, 0xFF6B4423);
+        m_reindeer_antlers.box(-5.2f, -16.4f, -0.4f, -4.4f, -14.6f, 0.4f, 0xFF86593A);
+        m_reindeer_antlers.box(-3.6f, -15.6f, -0.35f, -3f, -14.2f, 0.35f, 0xFF6B4423);
+        m_reindeer_antlers.box(-5.6f, -8.6f, -1.2f, -4.6f, -7.4f, 1f, 0xFF8B5A2B);
+        m_reindeer_antlers.box(2.4f, -10f, -0.6f, 3.6f, -7.8f, 0.6f, 0xFF6B4423);
+        m_reindeer_antlers.box(3f, -12f, -0.55f, 4.6f, -10f, 0.55f, 0xFF86593A);
+        m_reindeer_antlers.box(4.2f, -14.6f, -0.5f, 5.4f, -11.6f, 0.5f, 0xFF6B4423);
+        m_reindeer_antlers.box(2.8f, -14.2f, -0.45f, 3.8f, -12f, 0.45f, 0xFF86593A);
+        m_reindeer_antlers.box(5.4f, -13.4f, -0.45f, 7.2f, -12.4f, 0.45f, 0xFF86593A);
+        m_reindeer_antlers.box(6.6f, -15f, -0.4f, 7.4f, -13.4f, 0.4f, 0xFF6B4423);
+        m_reindeer_antlers.box(4.4f, -16.4f, -0.4f, 5.2f, -14.6f, 0.4f, 0xFF86593A);
+        m_reindeer_antlers.box(3f, -15.6f, -0.35f, 3.6f, -14.2f, 0.35f, 0xFF6B4423);
+        m_reindeer_antlers.box(4.6f, -8.6f, -1.2f, 5.6f, -7.4f, 1f, 0xFF8B5A2B);
+        m_reindeer_antlers.end();
+        m_reindeer_antlers.child(0f, -2.5f, -4.6f, (c, o) -> { o[6] = (float) (c.sin(0.15)*0.08); });
+        m_reindeer_antlers.glow(-1.1f, -3.6f, -5.2f, 1.1f, -1.4f, -4.2f, 0xFFFF2424);
+        m_reindeer_antlers.glow(-0.5f, -3.3f, -5.3f, 0.1f, -2.7f, -5.2f, 0xFFFF9A9A);
+        m_reindeer_antlers.end();
+        MODELS.put("reindeer_antlers", m_reindeer_antlers);
+
+        VoxelModel m_beanie = new VoxelModel();
+        m_beanie.box(-4.7f, -9.4f, -4.7f, 4.7f, -6.8f, 4.7f, 0xFFE8E0D0);
+        m_beanie.box(-4.5f, -9.5f, -4.9f, -3.5f, -6.7f, -4.6f, 0xFFD8CEB8);
+        m_beanie.box(-2.5f, -9.5f, -4.9f, -1.5f, -6.7f, -4.6f, 0xFFD8CEB8);
+        m_beanie.box(-0.5f, -9.5f, -4.9f, 0.5f, -6.7f, -4.6f, 0xFFD8CEB8);
+        m_beanie.box(1.5f, -9.5f, -4.9f, 2.5f, -6.7f, -4.6f, 0xFFD8CEB8);
+        m_beanie.box(3.5f, -9.5f, -4.9f, 4.5f, -6.7f, -4.6f, 0xFFD8CEB8);
+        m_beanie.box(-4.4f, -10.8f, -4.4f, 4.4f, -9.4f, 4.4f, 0xFFCC3333);
+        m_beanie.box(-3.8f, -11.8f, -3.8f, 3.8f, -10.8f, 3.8f, 0xFF2E8B57);
+        m_beanie.box(-3f, -12.5f, -3f, 3f, -11.8f, 3f, 0xFFCC3333);
+        m_beanie.box(-3.4f, -10.4f, -4.5f, -2.6f, -9.8f, -4.4f, 0xFFFFFFFF);
+        m_beanie.box(-1.4f, -10.4f, -4.5f, -0.6f, -9.8f, -4.4f, 0xFFFFFFFF);
+        m_beanie.box(0.6f, -10.4f, -4.5f, 1.4f, -9.8f, -4.4f, 0xFFFFFFFF);
+        m_beanie.box(2.6f, -10.4f, -4.5f, 3.4f, -9.8f, -4.4f, 0xFFFFFFFF);
+        m_beanie.child(0f, -12.5f, 0f, (c, o) -> { o[0] = (float) (c.swing*0.25 + c.bounce*0.35 + c.step()*6); o[2] = (float) (c.roll*0.4); o[6] = (float) (c.bounce*0.003); });
+        m_beanie.box(-1.7f, -15.19f, -1.19f, 1.7f, -12.81f, 1.19f, 0xFFFFFFFF);
+        m_beanie.box(-1.19f, -15.7f, -1.19f, 1.19f, -12.3f, 1.19f, 0xFFE6E6EA);
+        m_beanie.box(-1.19f, -15.19f, -1.7f, 1.19f, -12.81f, 1.7f, 0xFFFFFFFF);
+        m_beanie.end();
+        MODELS.put("beanie", m_beanie);
+
+        VoxelModel m_top_hat = new VoxelModel();
+        m_top_hat.box(-6.4f, -9f, -6.4f, 6.4f, -8.2f, 6.4f, 0xFF1E1E24);
+        m_top_hat.box(-6.5f, -9.1f, -6.5f, 6.5f, -8.9f, -6.3f, 0xFF2C2C34);
+        m_top_hat.box(-3.8f, -10.9f, -3.8f, 3.8f, -9f, 3.8f, 0xFFB3202A);
+        m_top_hat.box(-1.2f, -10.9f, -3.95f, 1.2f, -9f, -3.85f, 0xFFF5C542);
+        m_top_hat.box(-0.6f, -10.4f, -4f, 0.6f, -9.5f, -3.9f, 0xFF1E1E24);
+        m_top_hat.box(-3.7f, -17f, -3.7f, 3.7f, -10.9f, 3.7f, 0xFF26262E);
+        m_top_hat.box(-3.8f, -17.3f, -3.8f, 3.8f, -16.7f, 3.8f, 0xFF32323C);
+        m_top_hat.child(2.6f, -10.2f, -3.9f, (c, o) -> { o[2] = (float) (c.roll*0.2 + c.step()*4); });
+        m_top_hat.box(1.9f, -10.9f, -4.9f, 3.3f, -9.5f, -3.5f, 0xFFFFFFFF);
+        m_top_hat.box(2.3f, -10.5f, -4.8f, 2.9f, -9.9f, -4.2f, 0xFFF5C542);
+        m_top_hat.end();
+        MODELS.put("top_hat", m_top_hat);
+
+        VoxelModel m_crown = new VoxelModel();
+        m_crown.box(-4f, -11.2f, -4f, 4f, -9.6f, 4f, 0xFF9B1B30);
+        m_crown.box(-1.2f, -12.4f, -1.2f, 1.2f, -11.2f, 1.2f, 0xFF9B1B30);
+        m_crown.box(-0.7f, -13.7f, -0.7f, 0.7f, -12.3f, 0.7f, 0xFFF5C542);
+        m_crown.box(-0.25f, -14.6f, -0.25f, 0.25f, -13.4f, 0.25f, 0xFFF5C542);
+        m_crown.box(-0.8f, -14.2f, -0.25f, 0.8f, -13.8f, 0.25f, 0xFFF5C542);
+        m_crown.box(-4.8f, -9f, -4.8f, 4.8f, -7.4f, 4.8f, 0xFFF6F6F6);
+        m_crown.box(-3.3f, -8.6f, -5.2f, -2.7f, -7.8f, -4.6f, 0xFF1E1E24);
+        m_crown.box(-0.3f, -8.6f, -5.2f, 0.3f, -7.8f, -4.6f, 0xFF1E1E24);
+        m_crown.box(2.7f, -8.6f, -5.2f, 3.3f, -7.8f, -4.6f, 0xFF1E1E24);
+        m_crown.box(-3.3f, -8.6f, 4.6f, -2.7f, -7.8f, 5.2f, 0xFF1E1E24);
+        m_crown.box(2.7f, -8.6f, 4.6f, 3.3f, -7.8f, 5.2f, 0xFF1E1E24);
+        m_crown.box(-5.2f, -8.6f, -0.3f, -4.6f, -7.8f, 0.3f, 0xFF1E1E24);
+        m_crown.box(4.6f, -8.6f, -0.3f, 5.2f, -7.8f, 0.3f, 0xFF1E1E24);
+        m_crown.box(-4.6f, -10.4f, -4.6f, 4.6f, -9f, 4.6f, 0xFFF5C542);
+        m_crown.box(-4.3f, -13f, -4.6f, -2.9f, -10.4f, -3.9f, 0xFFD39B1F);
+        m_crown.box(-4.05f, -13.65f, -4.7f, -3.15f, -12.75f, -3.8f, 0xFFFFE27A);
+        m_crown.box(-4.3f, -13f, 3.9f, -2.9f, -10.4f, 4.6f, 0xFFD39B1F);
+        m_crown.box(-4.05f, -13.65f, 3.8f, -3.15f, -12.75f, 4.7f, 0xFFFFE27A);
+        m_crown.box(-4.6f, -13f, -4.3f, -3.9f, -10.4f, -2.9f, 0xFFD39B1F);
+        m_crown.box(-4.7f, -13.65f, -4.05f, -3.8f, -12.75f, -3.15f, 0xFFFFE27A);
+        m_crown.box(3.9f, -13f, -4.3f, 4.6f, -10.4f, -2.9f, 0xFFD39B1F);
+        m_crown.box(3.8f, -13.65f, -4.05f, 4.7f, -12.75f, -3.15f, 0xFFFFE27A);
+        m_crown.box(-0.7f, -13.8f, -4.6f, 0.7f, -10.4f, -3.9f, 0xFFD39B1F);
+        m_crown.box(-0.45f, -14.45f, -4.7f, 0.45f, -13.55f, -3.8f, 0xFFFFE27A);
+        m_crown.box(-0.7f, -13.8f, 3.9f, 0.7f, -10.4f, 4.6f, 0xFFD39B1F);
+        m_crown.box(-0.45f, -14.45f, 3.8f, 0.45f, -13.55f, 4.7f, 0xFFFFE27A);
+        m_crown.box(-4.6f, -13.8f, -0.7f, -3.9f, -10.4f, 0.7f, 0xFFD39B1F);
+        m_crown.box(-4.7f, -14.45f, -0.45f, -3.8f, -13.55f, 0.45f, 0xFFFFE27A);
+        m_crown.box(3.9f, -13.8f, -0.7f, 4.6f, -10.4f, 0.7f, 0xFFD39B1F);
+        m_crown.box(3.8f, -14.45f, -0.45f, 4.7f, -13.55f, 0.45f, 0xFFFFE27A);
+        m_crown.box(2.9f, -13f, -4.6f, 4.3f, -10.4f, -3.9f, 0xFFD39B1F);
+        m_crown.box(3.15f, -13.65f, -4.7f, 4.05f, -12.75f, -3.8f, 0xFFFFE27A);
+        m_crown.box(2.9f, -13f, 3.9f, 4.3f, -10.4f, 4.6f, 0xFFD39B1F);
+        m_crown.box(3.15f, -13.65f, 3.8f, 4.05f, -12.75f, 4.7f, 0xFFFFE27A);
+        m_crown.box(-4.6f, -13f, 2.9f, -3.9f, -10.4f, 4.3f, 0xFFD39B1F);
+        m_crown.box(-4.7f, -13.65f, 3.15f, -3.8f, -12.75f, 4.05f, 0xFFFFE27A);
+        m_crown.box(3.9f, -13f, 2.9f, 4.6f, -10.4f, 4.3f, 0xFFD39B1F);
+        m_crown.box(3.8f, -13.65f, 3.15f, 4.7f, -12.75f, 4.05f, 0xFFFFE27A);
+        m_crown.glow(-3.1f, -10f, -4.9f, -1.9f, -9.2f, -4.6f, 0xFF1E88E5);
+        m_crown.glow(-3.1f, -10f, 4.6f, -1.9f, -9.2f, 4.9f, 0xFF1E88E5);
+        m_crown.glow(-0.6f, -10f, -4.9f, 0.6f, -9.2f, -4.6f, 0xFFE0115F);
+        m_crown.glow(-0.6f, -10f, 4.6f, 0.6f, -9.2f, 4.9f, 0xFFE0115F);
+        m_crown.glow(1.9f, -10f, -4.9f, 3.1f, -9.2f, -4.6f, 0xFF43A047);
+        m_crown.glow(1.9f, -10f, 4.6f, 3.1f, -9.2f, 4.9f, 0xFF43A047);
+        MODELS.put("crown", m_crown);
+
+        VoxelModel m_party_hat = new VoxelModel();
+        m_party_hat.child(0f, -8.2f, 0f, (c, o) -> { o[0] = (float) (c.step()*2); o[2] = (float) (8 + c.roll*0.15); });
+        m_party_hat.box(-3.6f, -9.8f, -3.6f, 3.6f, -8.2f, 3.6f, 0xFFFF5FA2);
+        m_party_hat.box(-0.4f, -9.3f, -3.7f, 0.4f, -8.7f, -3.6f, 0xFFFFFFFF);
+        m_party_hat.box(-3.02f, -11.4f, -3.02f, 3.02f, -9.8f, 3.02f, 0xFFFFD23F);
+        m_party_hat.box(-0.4f, -10.9f, -3.12f, 0.4f, -10.3f, -3.02f, 0xFFFFFFFF);
+        m_party_hat.box(-2.44f, -13f, -2.44f, 2.44f, -11.4f, 2.44f, 0xFF3FD0FF);
+        m_party_hat.box(-0.4f, -12.5f, -2.54f, 0.4f, -11.9f, -2.44f, 0xFFFFFFFF);
+        m_party_hat.box(-1.86f, -14.6f, -1.86f, 1.86f, -13f, 1.86f, 0xFF8BE36A);
+        m_party_hat.box(-0.4f, -14.1f, -1.96f, 0.4f, -13.5f, -1.86f, 0xFFFFFFFF);
+        m_party_hat.box(-1.28f, -16.2f, -1.28f, 1.28f, -14.6f, 1.28f, 0xFFFF5FA2);
+        m_party_hat.box(-0.4f, -15.7f, -1.38f, 0.4f, -15.1f, -1.28f, 0xFFFFFFFF);
+        m_party_hat.box(-0.7f, -17.8f, -0.7f, 0.7f, -16.2f, 0.7f, 0xFFFFD23F);
+        m_party_hat.box(-0.4f, -17.3f, -0.8f, 0.4f, -16.7f, -0.7f, 0xFFFFFFFF);
+        m_party_hat.child(0f, -17.8f, 0f, (c, o) -> { o[0] = (float) (c.swing*0.4 + c.bounce*0.5 + c.step()*8); o[2] = (float) (c.roll*0.5); });
+        m_party_hat.glow(-0.3f, -18.6f, -0.3f, 0.3f, -17.6f, 0.3f, 0xFFFFFFFF);
+        m_party_hat.box(-0.9f, -19.93f, -0.63f, 0.9f, -18.67f, 0.63f, 0xFFFFFFFF);
+        m_party_hat.box(-0.63f, -20.2f, -0.63f, 0.63f, -18.4f, 0.63f, 0xFFFFF0F7);
+        m_party_hat.box(-0.63f, -19.93f, -0.9f, 0.63f, -18.67f, 0.9f, 0xFFFFFFFF);
+        m_party_hat.end();
+        m_party_hat.end();
+        m_party_hat.box(-4.05f, -8.2f, -0.15f, -3.95f, 0f, 0.15f, 0xFFDDDDDD);
+        m_party_hat.box(3.95f, -8.2f, -0.15f, 4.05f, 0f, 0.15f, 0xFFDDDDDD);
+        MODELS.put("party_hat", m_party_hat);
+
+        VoxelModel m_wizard_hat = new VoxelModel();
+        m_wizard_hat.box(-7.2f, -9f, -7.2f, 7.2f, -8.2f, 7.2f, 0xFF3E2475);
+        m_wizard_hat.box(-6f, -8.4f, -7.4f, 6f, -8f, -7f, 0xFF3E2475);
+        m_wizard_hat.box(-4.2f, -11.4f, -4.2f, 4.2f, -9f, 4.2f, 0xFF4B2C8A);
+        m_wizard_hat.box(-4.3f, -10f, -4.3f, 4.3f, -9.2f, 4.3f, 0xFFF5C542);
+        m_wizard_hat.box(-0.8f, -10.3f, -4.45f, 0.8f, -8.9f, -4.35f, 0xFFFFE27A);
+        m_wizard_hat.box(-3.3f, -13.8f, -3f, 3.3f, -11.4f, 3.4f, 0xFF5B37A6);
+        m_wizard_hat.child(0f, -13.8f, 1f, (c, o) -> { o[0] = (float) (-4 - c.swing*0.22 - c.bounce*0.11 - c.headPitch*0.18 - c.step()*0.88 + c.sin(0.07)*0.0); o[2] = (float) (c.roll*0.22); });
+        m_wizard_hat.box(-2.5f, -16f, -1.6f, 2.5f, -13.8f, 3f, 0xFF4B2C8A);
+        m_wizard_hat.child(0f, -16f, 1.2f, (c, o) -> { o[0] = (float) (-10 - c.swing*0.3 - c.bounce*0.15 - c.headPitch*0.24 - c.step()*1.20 + c.sin(0.07)*3); o[2] = (float) (c.roll*0.3); });
+        m_wizard_hat.box(-1.7f, -18.4f, -0.4f, 1.7f, -16f, 2.8f, 0xFF5B37A6);
+        m_wizard_hat.child(0f, -18.4f, 1.4f, (c, o) -> { o[0] = (float) (-16 - c.swing*0.4 - c.bounce*0.20 - c.headPitch*0.32 - c.step()*1.60 + c.sin(0.07)*5); o[2] = (float) (c.roll*0.4); });
+        m_wizard_hat.box(-1f, -20.3f, 0.4f, 1f, -18.4f, 2.4f, 0xFF4B2C8A);
+        m_wizard_hat.glow(-0.55f, -21.2f, 0.9f, 0.55f, -20.2f, 1.9f, 0xFFFFE680);
+        m_wizard_hat.end();
+        m_wizard_hat.end();
+        m_wizard_hat.end();
+        m_wizard_hat.glow(-2.6f, -13f, -3.2f, -1.8f, -12.2f, -3f, 0xFFFFE680);
+        m_wizard_hat.glow(1.2f, -13.6f, -3.2f, 2f, -12.8f, -3f, 0xFFFFE680);
+        m_wizard_hat.glow(3f, -12.6f, 0.4f, 3.8f, -11.8f, 0.6f, 0xFFFFE680);
+        m_wizard_hat.glow(-3.8f, -13.2f, 1.4f, -3f, -12.4f, 1.6f, 0xFFFFE680);
+        MODELS.put("wizard_hat", m_wizard_hat);
+
+        VoxelModel m_viking_helmet = new VoxelModel();
+        m_viking_helmet.box(-4.7f, -9.2f, -4.7f, 4.7f, -5.6f, 4.7f, 0xFF8E9399);
+        m_viking_helmet.box(-3.9f, -10.4f, -3.9f, 3.9f, -9.2f, 3.9f, 0xFF9AA0A6);
+        m_viking_helmet.box(-4.8f, -6.4f, -4.8f, 4.8f, -5.6f, 4.8f, 0xFF6F747A);
+        m_viking_helmet.box(-0.6f, -10.6f, -4.9f, 0.6f, -5.6f, 4.9f, 0xFF6F747A);
+        m_viking_helmet.box(-0.6f, -5.6f, -5f, 0.6f, -2.6f, -4.6f, 0xFF7C8187);
+        m_viking_helmet.box(-3.75f, -6.25f, -5.15f, -3.25f, -5.75f, -4.65f, 0xFFC0C4C8);
+        m_viking_helmet.box(-2.25f, -6.25f, -5.15f, -1.75f, -5.75f, -4.65f, 0xFFC0C4C8);
+        m_viking_helmet.box(1.75f, -6.25f, -5.15f, 2.25f, -5.75f, -4.65f, 0xFFC0C4C8);
+        m_viking_helmet.box(3.25f, -6.25f, -5.15f, 3.75f, -5.75f, -4.65f, 0xFFC0C4C8);
+        m_viking_helmet.box(-6.6f, -8.6f, -1f, -4.7f, -7f, 1f, 0xFFEDE3C8);
+        m_viking_helmet.box(-7.9f, -10.6f, -0.9f, -6.3f, -8.2f, 0.9f, 0xFFE4D8B8);
+        m_viking_helmet.box(-8.6f, -12.8f, -0.7f, -7.3f, -10.4f, 0.7f, 0xFFEDE3C8);
+        m_viking_helmet.box(-8.3f, -14.2f, -0.5f, -7.4f, -12.8f, 0.5f, 0xFFD9CCA8);
+        m_viking_helmet.box(-7.8f, -15f, -0.3f, -7f, -14.2f, 0.3f, 0xFFCFC09A);
+        m_viking_helmet.box(-5.3f, -8.8f, -1.1f, -4.75f, -6.8f, 1.1f, 0xFFD39B1F);
+        m_viking_helmet.box(4.7f, -8.6f, -1f, 6.6f, -7f, 1f, 0xFFEDE3C8);
+        m_viking_helmet.box(6.3f, -10.6f, -0.9f, 7.9f, -8.2f, 0.9f, 0xFFE4D8B8);
+        m_viking_helmet.box(7.3f, -12.8f, -0.7f, 8.6f, -10.4f, 0.7f, 0xFFEDE3C8);
+        m_viking_helmet.box(7.4f, -14.2f, -0.5f, 8.3f, -12.8f, 0.5f, 0xFFD9CCA8);
+        m_viking_helmet.box(7f, -15f, -0.3f, 7.8f, -14.2f, 0.3f, 0xFFCFC09A);
+        m_viking_helmet.box(4.75f, -8.8f, -1.1f, 5.3f, -6.8f, 1.1f, 0xFFD39B1F);
+        m_viking_helmet.child(-3f, -2f, 3.6f, (c, o) -> { o[0] = (float) (0 + c.swing*0.2 + c.bounce*0.2 - c.headPitch*0.16 + c.step()*0.80 + c.sin(0.07)*0.0); o[2] = (float) (c.roll*0.2); });
+        m_viking_helmet.box(-3.8f, -2f, 3f, -2.2f, 4f, 4.4f, 0xFFC56A2A);
+        m_viking_helmet.box(-3.9f, 1f, 2.9f, -2.1f, 1.6f, 4.5f, 0xFF6F747A);
+        m_viking_helmet.end();
+        m_viking_helmet.child(3f, -2f, 3.6f, (c, o) -> { o[0] = (float) (0 + c.swing*0.2 + c.bounce*0.2 - c.headPitch*0.16 + c.step()*0.80 + c.sin(0.07)*0.0); o[2] = (float) (c.roll*0.2); });
+        m_viking_helmet.box(2.2f, -2f, 3f, 3.8f, 4f, 4.4f, 0xFFC56A2A);
+        m_viking_helmet.box(2.1f, 1f, 2.9f, 3.9f, 1.6f, 4.5f, 0xFF6F747A);
+        m_viking_helmet.end();
+        MODELS.put("viking_helmet", m_viking_helmet);
+
+        VoxelModel m_cowboy_hat = new VoxelModel();
+        m_cowboy_hat.box(-7.2f, -9f, -6.6f, 7.2f, -8.2f, 6.6f, 0xFF8A5A2B);
+        m_cowboy_hat.box(-7.6f, -10.4f, -6.6f, -6.6f, -9f, 6.6f, 0xFF8A5A2B);
+        m_cowboy_hat.box(6.6f, -10.4f, -6.6f, 7.6f, -9f, 6.6f, 0xFF8A5A2B);
+        m_cowboy_hat.box(-6f, -9f, -7.2f, 6f, -8.4f, -6.6f, 0xFF8A5A2B);
+        m_cowboy_hat.box(-4f, -10.4f, -4f, 4f, -9f, 4f, 0xFF3B2614);
+        m_cowboy_hat.box(-3.9f, -12.8f, -3.9f, 3.9f, -10.4f, 3.9f, 0xFF7A4E24);
+        m_cowboy_hat.box(-3.9f, -13.4f, -3.9f, -1f, -12.8f, 3.9f, 0xFF7A4E24);
+        m_cowboy_hat.box(1f, -13.4f, -3.9f, 3.9f, -12.8f, 3.9f, 0xFF7A4E24);
+        m_cowboy_hat.glow(-0.8f, -10.2f, -4.15f, 0.8f, -9.2f, -4.05f, 0xFFF5C542);
+        m_cowboy_hat.box(-0.3f, -10.6f, -4.1f, 0.3f, -8.8f, -4.05f, 0xFFD39B1F);
+        m_cowboy_hat.box(-6.3f, -8.25f, -6.65f, -5.7f, -8.15f, -6.5f, 0xFFC08A55);
+        m_cowboy_hat.box(-4.3f, -8.25f, -6.65f, -3.7f, -8.15f, -6.5f, 0xFFC08A55);
+        m_cowboy_hat.box(-2.3f, -8.25f, -6.65f, -1.7f, -8.15f, -6.5f, 0xFFC08A55);
+        m_cowboy_hat.box(-0.3f, -8.25f, -6.65f, 0.3f, -8.15f, -6.5f, 0xFFC08A55);
+        m_cowboy_hat.box(1.7f, -8.25f, -6.65f, 2.3f, -8.15f, -6.5f, 0xFFC08A55);
+        m_cowboy_hat.box(3.7f, -8.25f, -6.65f, 4.3f, -8.15f, -6.5f, 0xFFC08A55);
+        m_cowboy_hat.box(5.7f, -8.25f, -6.65f, 6.3f, -8.15f, -6.5f, 0xFFC08A55);
+        MODELS.put("cowboy_hat", m_cowboy_hat);
+
+        VoxelModel m_chef_hat = new VoxelModel();
+        m_chef_hat.box(-4.4f, -10.2f, -4.4f, 4.4f, -7.8f, 4.4f, 0xFFF0F0F0);
+        m_chef_hat.box(-4.4f, -10.2f, -4.55f, -3.6f, -7.8f, -4.45f, 0xFFE2E2E2);
+        m_chef_hat.box(-2.4f, -10.2f, -4.55f, -1.6f, -7.8f, -4.45f, 0xFFE2E2E2);
+        m_chef_hat.box(-0.4f, -10.2f, -4.55f, 0.4f, -7.8f, -4.45f, 0xFFE2E2E2);
+        m_chef_hat.box(1.6f, -10.2f, -4.55f, 2.4f, -7.8f, -4.45f, 0xFFE2E2E2);
+        m_chef_hat.box(3.6f, -10.2f, -4.55f, 4.4f, -7.8f, -4.45f, 0xFFE2E2E2);
+        m_chef_hat.box(-5f, -14.6f, -5f, 5f, -10.2f, 5f, 0xFFFFFFFF);
+        m_chef_hat.box(-4f, -16f, -4f, 4f, -14.6f, 4f, 0xFFFAFAFA);
+        m_chef_hat.box(-4.8f, -14.6f, -4.8f, -2.4f, -12.2f, -2.4f, 0xFFF4F4F4);
+        m_chef_hat.box(2.4f, -14.6f, -4.8f, 4.8f, -12.2f, -2.4f, 0xFFF4F4F4);
+        m_chef_hat.box(-4.8f, -14.6f, 2.4f, -2.4f, -12.2f, 4.8f, 0xFFF4F4F4);
+        m_chef_hat.box(2.4f, -14.6f, 2.4f, 4.8f, -12.2f, 4.8f, 0xFFF4F4F4);
+        m_chef_hat.box(-1.2f, -14.6f, -6.2f, 1.2f, -12.2f, -3.8f, 0xFFF4F4F4);
+        m_chef_hat.box(-1.2f, -14.6f, 3.8f, 1.2f, -12.2f, 6.2f, 0xFFF4F4F4);
+        m_chef_hat.box(-6.2f, -14.6f, -1.2f, -3.8f, -12.2f, 1.2f, 0xFFF4F4F4);
+        m_chef_hat.box(3.8f, -14.6f, -1.2f, 6.2f, -12.2f, 1.2f, 0xFFF4F4F4);
+        m_chef_hat.box(-1.5f, -17.7f, -1.5f, 1.5f, -14.7f, 1.5f, 0xFFFFFFFF);
+        MODELS.put("chef_hat", m_chef_hat);
+
+        VoxelModel m_propeller_cap = new VoxelModel();
+        m_propeller_cap.box(-4.5f, -9.6f, -4.5f, 0f, -7.6f, 0f, 0xFFE53935);
+        m_propeller_cap.box(0f, -9.6f, -4.5f, 4.5f, -7.6f, 0f, 0xFFFDD835);
+        m_propeller_cap.box(-4.5f, -9.6f, 0f, 0f, -7.6f, 4.5f, 0xFF43A047);
+        m_propeller_cap.box(0f, -9.6f, 0f, 4.5f, -7.6f, 4.5f, 0xFF1E88E5);
+        m_propeller_cap.box(-3.6f, -10.2f, -3.6f, 3.6f, -9.6f, 3.6f, 0xFFF5F5F5);
+        m_propeller_cap.box(-4f, -8.2f, -7.6f, 4f, -7.6f, -4.5f, 0xFF1E88E5);
+        m_propeller_cap.box(-3.6f, -8.3f, -7.7f, 3.6f, -8.1f, -7.4f, 0xFF1565C0);
+        m_propeller_cap.box(-0.4f, -11.4f, -0.4f, 0.4f, -10.2f, 0.4f, 0xFF616161);
+        m_propeller_cap.child(0f, -11.4f, 0f, (c, o) -> { o[0] = (float) (c.swing*0.08); o[1] = (float) (c.time*(30 + c.limb*60)); });
+        m_propeller_cap.box(-5.6f, -11.9f, -0.8f, 5.6f, -11.3f, 0.8f, 0xFFE53935);
+        m_propeller_cap.box(-0.8f, -11.9f, -5.6f, 0.8f, -11.3f, 5.6f, 0xFF1E88E5);
+        m_propeller_cap.box(-0.6f, -12.4f, -0.6f, 0.6f, -11.2f, 0.6f, 0xFFFDD835);
+        m_propeller_cap.end();
+        MODELS.put("propeller_cap", m_propeller_cap);
+
+        VoxelModel m_halo = new VoxelModel();
+        m_halo.child(0f, -12.5f, 0f, (c, o) -> { o[0] = (float) (c.swing*0.15); o[1] = (float) (c.time*1.5); o[2] = (float) (c.roll*0.25); o[4] = (float) (c.sin(0.1)*0.7 - c.bounce*0.02); });
+        m_halo.glow(-4f, -12.9f, -4f, 4f, -12.1f, -3f, 0xFFFFE680);
+        m_halo.glow(-4f, -12.9f, 3f, 4f, -12.1f, 4f, 0xFFFFE680);
+        m_halo.glow(-4f, -12.9f, -3f, -3f, -12.1f, 3f, 0xFFFFE680);
+        m_halo.glow(3f, -12.9f, -3f, 4f, -12.1f, 3f, 0xFFFFE680);
+        m_halo.glow(-3f, -12.7f, -3.2f, 3f, -12.3f, -3f, 0xFFFFF6C8);
+        m_halo.glow(-3f, -12.7f, 3f, 3f, -12.3f, 3.2f, 0xFFFFF6C8);
+        m_halo.glow(-3.2f, -12.7f, -3f, -3f, -12.3f, 3f, 0xFFFFF6C8);
+        m_halo.glow(3f, -12.7f, -3f, 3.2f, -12.3f, 3f, 0xFFFFF6C8);
+        m_halo.glow(-4.3f, -13f, -4.3f, -3.7f, -12f, -3.7f, 0xFFFFD84A);
+        m_halo.glow(3.7f, -13f, -4.3f, 4.3f, -12f, -3.7f, 0xFFFFD84A);
+        m_halo.glow(-4.3f, -13f, 3.7f, -3.7f, -12f, 4.3f, 0xFFFFD84A);
+        m_halo.glow(3.7f, -13f, 3.7f, 4.3f, -12f, 4.3f, 0xFFFFD84A);
+        m_halo.end();
+        MODELS.put("halo", m_halo);
+
+        VoxelModel m_cat_ears = new VoxelModel();
+        m_cat_ears.child(-2.8f, -8f, -0.6f, (c, o) -> { o[0] = (float) (c.swing*0.12 + c.bounce*0.1 + c.step()*3); o[2] = (float) (1*(c.twitch(97)*18) + c.roll*0.2); });
+        m_cat_ears.box(-4.4f, -10.4f, -1.6f, -1.4f, -8f, 0.4f, 0xFF2A2A2A);
+        m_cat_ears.box(-3.8f, -11.6f, -1.4f, -2f, -10.4f, 0.2f, 0xFF2A2A2A);
+        m_cat_ears.box(-3.3f, -12.4f, -1.2f, -2.5f, -11.6f, 0f, 0xFF2A2A2A);
+        m_cat_ears.box(-3.8f, -10.4f, -1.75f, -2f, -8.4f, -1.6f, 0xFFF48FB1);
+        m_cat_ears.box(-3.3f, -11.4f, -1.75f, -2.5f, -10.4f, -1.6f, 0xFFF48FB1);
+        m_cat_ears.end();
+        m_cat_ears.child(2.8f, -8f, -0.6f, (c, o) -> { o[0] = (float) (c.swing*0.12 + c.bounce*0.1 + c.step()*3); o[2] = (float) (-1*(c.twitch(131)*18) + c.roll*0.2); });
+        m_cat_ears.box(1.4f, -10.4f, -1.6f, 4.4f, -8f, 0.4f, 0xFF2A2A2A);
+        m_cat_ears.box(2f, -11.6f, -1.4f, 3.8f, -10.4f, 0.2f, 0xFF2A2A2A);
+        m_cat_ears.box(2.5f, -12.4f, -1.2f, 3.3f, -11.6f, 0f, 0xFF2A2A2A);
+        m_cat_ears.box(2f, -10.4f, -1.75f, 3.8f, -8.4f, -1.6f, 0xFFF48FB1);
+        m_cat_ears.box(2.5f, -11.4f, -1.75f, 3.3f, -10.4f, -1.6f, 0xFFF48FB1);
+        m_cat_ears.end();
+        MODELS.put("cat_ears", m_cat_ears);
+
+        VoxelModel m_headphones = new VoxelModel();
+        m_headphones.box(-4.6f, -9.4f, -1f, 4.6f, -8.4f, 1f, 0xFF303030);
+        m_headphones.box(-3f, -9.6f, -1.1f, 3f, -9.3f, 1.1f, 0xFF505050);
+        m_headphones.box(-5.2f, -9.4f, -1f, -4.6f, -6f, 1f, 0xFF303030);
+        m_headphones.box(-6.2f, -6.8f, -2.4f, -4.4f, -1.8f, 2.4f, 0xFFE0405A);
+        m_headphones.box(-4.6f, -6.4f, -2f, -4.2f, -2.2f, 2f, 0xFF1A1A1A);
+        m_headphones.box(-6.5f, -5.6f, -1.4f, -6.2f, -3f, 1.4f, 0xFF262626);
+        m_headphones.box(4.6f, -9.4f, -1f, 5.2f, -6f, 1f, 0xFF303030);
+        m_headphones.box(4.4f, -6.8f, -2.4f, 6.2f, -1.8f, 2.4f, 0xFFE0405A);
+        m_headphones.box(4.2f, -6.4f, -2f, 4.6f, -2.2f, 2f, 0xFF1A1A1A);
+        m_headphones.box(6.2f, -5.6f, -1.4f, 6.5f, -3f, 1.4f, 0xFF262626);
+        m_headphones.child(-6.2f, -4.3f, 0f, (c, o) -> { o[6] = (float) (c.sin(0.3)*0.25); });
+        m_headphones.glow(-6.6f, -4.9f, -0.5f, -6.4f, -3.7f, 0.5f, 0xFF4DF0FF);
+        m_headphones.end();
+        m_headphones.child(6.2f, -4.3f, 0f, (c, o) -> { o[6] = (float) (c.cos(0.3)*0.25); });
+        m_headphones.glow(6.4f, -4.9f, -0.5f, 6.6f, -3.7f, 0.5f, 0xFFFF4DD8);
+        m_headphones.end();
+        m_headphones.box(-6f, -3f, -1f, -5.5f, -2.4f, 0f, 0xFF303030);
+        m_headphones.box(-5.8f, -2.6f, -4.6f, -5.4f, -2.2f, -1f, 0xFF303030);
+        m_headphones.box(-5.6f, -2.8f, -5.6f, -3.8f, -1.8f, -4.4f, 0xFF1A1A1A);
+        MODELS.put("headphones", m_headphones);
+
+        VoxelModel m_elf_hat = new VoxelModel();
+        m_elf_hat.box(-4.6f, -9.2f, -4.6f, 4.6f, -7.4f, 4.6f, 0xFFE8473F);
+        m_elf_hat.box(-4.2f, -7.4f, -4.7f, -3f, -6.6f, -4.5f, 0xFFE8473F);
+        m_elf_hat.box(-1.8f, -7.4f, -4.7f, -0.6f, -6.6f, -4.5f, 0xFFE8473F);
+        m_elf_hat.box(0.6f, -7.4f, -4.7f, 1.8f, -6.6f, -4.5f, 0xFFE8473F);
+        m_elf_hat.box(3f, -7.4f, -4.7f, 4.2f, -6.6f, -4.5f, 0xFFE8473F);
+        m_elf_hat.box(-4.1f, -11f, -4.1f, 4.1f, -9.2f, 4.1f, 0xFF2E9E46);
+        m_elf_hat.box(-3.4f, -12.6f, -3f, 3.4f, -11f, 3.6f, 0xFF22803A);
+        m_elf_hat.child(0f, -12.6f, 0.8f, (c, o) -> { o[0] = (float) (-2 + c.swing*0.3 + c.bounce*0.3 - c.headPitch*0.24 + c.step()*1.20 + c.sin(0.07)*0.0); o[2] = (float) (c.roll*0.3); });
+        m_elf_hat.box(-2.6f, -13.8f, -1.6f, 2.6f, -12.6f, 3.6f, 0xFF2E9E46);
+        m_elf_hat.child(0f, -13.6f, 2.4f, (c, o) -> { o[0] = (float) (-10 + c.swing*0.35 + c.bounce*0.35 - c.headPitch*0.28 + c.step()*1.40 + c.sin(0.07)*4); o[2] = (float) (c.roll*0.35); });
+        m_elf_hat.box(-1.9f, -14.6f, 0.6f, 1.9f, -13.4f, 5.4f, 0xFF22803A);
+        m_elf_hat.child(0f, -14f, 5.2f, (c, o) -> { o[0] = (float) (-22 + c.swing*0.4 + c.bounce*0.4 - c.headPitch*0.32 + c.step()*1.60 + c.sin(0.07)*5); o[2] = (float) (c.roll*0.4); });
+        m_elf_hat.box(-1.3f, -14.6f, 4.4f, 1.3f, -13.4f, 8.2f, 0xFF2E9E46);
+        m_elf_hat.child(0f, -14f, 8f, (c, o) -> { o[0] = (float) (-30 + c.swing*0.45 + c.bounce*0.45 - c.headPitch*0.36 + c.step()*1.80 + c.sin(0.07)*6); o[2] = (float) (c.roll*0.45); });
+        m_elf_hat.box(-0.8f, -14.4f, 7.4f, 0.8f, -13.4f, 10.4f, 0xFF22803A);
+        m_elf_hat.child(0f, -13.8f, 10.4f, (c, o) -> { o[0] = (float) (c.swing*0.5 + c.bounce*0.6 + c.step()*10); o[2] = (float) (c.roll*0.6 + c.step()*8); });
+        m_elf_hat.box(-0.9f, -13.7f, 9.7f, 0.9f, -11.9f, 11.5f, 0xFFF5C542);
+        m_elf_hat.box(-0.4f, -12.2f, 10.2f, 0.4f, -11.4f, 11f, 0xFFD39B1F);
+        m_elf_hat.end();
+        m_elf_hat.end();
+        m_elf_hat.end();
+        m_elf_hat.end();
+        m_elf_hat.end();
+        MODELS.put("elf_hat", m_elf_hat);
+
+        VoxelModel m_bunny_ears = new VoxelModel();
+        m_bunny_ears.child(-2.2f, -8.2f, 0f, (c, o) -> { o[0] = (float) (-c.swing*0.25 - c.bounce*0.6 + c.twitch(83)*10 - c.headPitch*0.2); o[2] = (float) (-1*(-10 - c.swing*0.1) + c.roll*0.35 + c.step()*-8); });
+        m_bunny_ears.box(-3.2f, -12f, -0.8f, -1.2f, -8.2f, 0.8f, 0xFFF2F2F2);
+        m_bunny_ears.box(-2.8f, -11.6f, -0.95f, -1.6f, -8.6f, -0.8f, 0xFFF7B5C8);
+        m_bunny_ears.child(-2.2f, -12f, 0f, (c, o) -> { o[0] = (float) (-c.swing*0.3 - c.bounce*0.8 + c.step()*6); o[2] = (float) (-1*(c.swing*0.25 + 6) + c.roll*0.3); });
+        m_bunny_ears.box(-3.1f, -15.6f, -0.7f, -1.3f, -12f, 0.7f, 0xFFE2E2E2);
+        m_bunny_ears.box(-2.7f, -15f, -0.85f, -1.7f, -12.2f, -0.7f, 0xFFF7B5C8);
+        m_bunny_ears.end();
+        m_bunny_ears.end();
+        m_bunny_ears.child(2.2f, -8.2f, 0f, (c, o) -> { o[0] = (float) (-c.swing*0.25 - c.bounce*0.6 + c.twitch(83)*10 - c.headPitch*0.2); o[2] = (float) (1*(-10 - c.swing*0.1) + c.roll*0.35 + c.step()*8); });
+        m_bunny_ears.box(1.2f, -12f, -0.8f, 3.2f, -8.2f, 0.8f, 0xFFF2F2F2);
+        m_bunny_ears.box(1.6f, -11.6f, -0.95f, 2.8f, -8.6f, -0.8f, 0xFFF7B5C8);
+        m_bunny_ears.child(2.2f, -12f, 0f, (c, o) -> { o[0] = (float) (-c.swing*0.3 - c.bounce*0.8 + c.step()*6); o[2] = (float) (1*(c.swing*0.25 + 6) + c.roll*0.3); });
+        m_bunny_ears.box(1.3f, -15.6f, -0.7f, 3.1f, -12f, 0.7f, 0xFFE2E2E2);
+        m_bunny_ears.box(1.7f, -15f, -0.85f, 2.7f, -12.2f, -0.7f, 0xFFF7B5C8);
+        m_bunny_ears.end();
+        m_bunny_ears.end();
+        m_bunny_ears.box(-1.2f, -9f, -1.2f, 1.2f, -8f, 1.2f, 0xFFF2F2F2);
+        MODELS.put("bunny_ears", m_bunny_ears);
+
+        VoxelModel m_frog_hat = new VoxelModel();
+        m_frog_hat.box(-4.7f, -10.6f, -4.7f, 4.7f, -7.4f, 4.7f, 0xFF5CB85C);
+        m_frog_hat.box(-4f, -11.4f, -4f, 4f, -10.6f, 4f, 0xFF4A9E4A);
+        m_frog_hat.box(-4.75f, -8.4f, -4.8f, 4.75f, -7.4f, 4.8f, 0xFFA8E6A1);
+        m_frog_hat.box(-3f, -8.9f, -4.85f, 3f, -8.5f, -4.75f, 0xFFD94A6A);
+        m_frog_hat.child(-2.4f, -11.4f, -2.2f, (c, o) -> { o[0] = (float) (c.step()*4); o[6] = (float) (c.twitch(140)*-0.4 + c.bounce*0.003); });
+        m_frog_hat.box(-3.8f, -13.8f, -3.6f, -1f, -11f, -0.8f, 0xFF5CB85C);
+        m_frog_hat.box(-3.3f, -13.4f, -3.75f, -1.5f, -11.4f, -3.55f, 0xFFFFFFFF);
+        m_frog_hat.box(-2.9f, -13f, -3.9f, -2f, -11.8f, -3.7f, 0xFF1E1E24);
+        m_frog_hat.box(-2.3f, -13f, -3.95f, -2f, -12.7f, -3.88f, 0xFFFFFFFF);
+        m_frog_hat.end();
+        m_frog_hat.child(2.4f, -11.4f, -2.2f, (c, o) -> { o[0] = (float) (c.step()*4); o[6] = (float) (c.twitch(140)*-0.4 + c.bounce*0.003); });
+        m_frog_hat.box(1f, -13.8f, -3.6f, 3.8f, -11f, -0.8f, 0xFF5CB85C);
+        m_frog_hat.box(1.5f, -13.4f, -3.75f, 3.3f, -11.4f, -3.55f, 0xFFFFFFFF);
+        m_frog_hat.box(2f, -13f, -3.9f, 2.9f, -11.8f, -3.7f, 0xFF1E1E24);
+        m_frog_hat.box(2f, -13f, -3.95f, 2.3f, -12.7f, -3.88f, 0xFFFFFFFF);
+        m_frog_hat.end();
+        m_frog_hat.box(-4f, -10.7f, 1f, -3f, -10.5f, 2f, 0xFF4A9E4A);
+        m_frog_hat.box(2.5f, -10.7f, 2.5f, 3.5f, -10.5f, 3.5f, 0xFF4A9E4A);
+        m_frog_hat.box(-1.5f, -10.7f, 3.3f, -0.5f, -10.5f, 4.3f, 0xFF4A9E4A);
+        MODELS.put("frog_hat", m_frog_hat);
+
+        VoxelModel m_cat_headphones = new VoxelModel();
+        m_cat_headphones.box(-4.6f, -9.4f, -1f, 4.6f, -8.4f, 1f, 0xFFFFFFFF);
+        m_cat_headphones.box(-3f, -9.6f, -1.1f, 3f, -9.3f, 1.1f, 0xFFFFD6EA);
+        m_cat_headphones.box(-5.2f, -9.4f, -1f, -4.6f, -6f, 1f, 0xFFFFFFFF);
+        m_cat_headphones.box(-6.2f, -6.8f, -2.4f, -4.4f, -1.8f, 2.4f, 0xFFFF8FC7);
+        m_cat_headphones.box(-4.6f, -6.4f, -2f, -4.2f, -2.2f, 2f, 0xFFFFFFFF);
+        m_cat_headphones.box(-6.5f, -5.6f, -1.4f, -6.2f, -3f, 1.4f, 0xFFFFB3D9);
+        m_cat_headphones.child(-3f, -9.4f, 0f, (c, o) -> { o[0] = (float) (c.step()*3); o[2] = (float) (1*(c.twitch(90)*14) + c.roll*0.15); });
+        m_cat_headphones.box(-4.2f, -11.4f, -0.8f, -1.8f, -9.4f, 0.8f, 0xFFFFFFFF);
+        m_cat_headphones.box(-3.6f, -12.4f, -0.7f, -2.4f, -11.4f, 0.7f, 0xFFFFFFFF);
+        m_cat_headphones.glow(-3.7f, -11.2f, -0.9f, -2.3f, -9.6f, -0.8f, 0xFFFF6EB4);
+        m_cat_headphones.glow(-3.3f, -12.2f, -0.9f, -2.7f, -11.2f, -0.8f, 0xFFFF6EB4);
+        m_cat_headphones.end();
+        m_cat_headphones.box(4.6f, -9.4f, -1f, 5.2f, -6f, 1f, 0xFFFFFFFF);
+        m_cat_headphones.box(4.4f, -6.8f, -2.4f, 6.2f, -1.8f, 2.4f, 0xFFFF8FC7);
+        m_cat_headphones.box(4.2f, -6.4f, -2f, 4.6f, -2.2f, 2f, 0xFFFFFFFF);
+        m_cat_headphones.box(6.2f, -5.6f, -1.4f, 6.5f, -3f, 1.4f, 0xFFFFB3D9);
+        m_cat_headphones.child(3f, -9.4f, 0f, (c, o) -> { o[0] = (float) (c.step()*3); o[2] = (float) (-1*(c.twitch(150)*14) + c.roll*0.15); });
+        m_cat_headphones.box(1.8f, -11.4f, -0.8f, 4.2f, -9.4f, 0.8f, 0xFFFFFFFF);
+        m_cat_headphones.box(2.4f, -12.4f, -0.7f, 3.6f, -11.4f, 0.7f, 0xFFFFFFFF);
+        m_cat_headphones.glow(2.3f, -11.2f, -0.9f, 3.7f, -9.6f, -0.8f, 0xFFFF6EB4);
+        m_cat_headphones.glow(2.7f, -12.2f, -0.9f, 3.3f, -11.2f, -0.8f, 0xFFFF6EB4);
+        m_cat_headphones.end();
+        m_cat_headphones.child(0f, -4.3f, 0f, (c, o) -> { o[6] = (float) (c.sin(0.25)*0.2); });
+        m_cat_headphones.glow(-6.6f, -4.9f, -0.5f, -6.4f, -3.7f, 0.5f, 0xFFFF4DB8);
+        m_cat_headphones.glow(6.4f, -4.9f, -0.5f, 6.6f, -3.7f, 0.5f, 0xFFFF4DB8);
+        m_cat_headphones.end();
+        MODELS.put("cat_headphones", m_cat_headphones);
+
+        VoxelModel m_hair_bow = new VoxelModel();
+        m_hair_bow.child(2.6f, -8.6f, -1f, (c, o) -> { o[0] = (float) (c.bounce*0.05); o[2] = (float) (c.roll*0.15 + c.step()*3); });
+        m_hair_bow.box(1.8f, -9.8f, -1.8f, 3.4f, -8.2f, -0.2f, 0xFFE070A8);
+        m_hair_bow.box(-1f, -10.8f, -1.4f, 1.8f, -7.2f, -0.4f, 0xFFFF8FC7);
+        m_hair_bow.box(-0.4f, -10.2f, -1.5f, 1.2f, -7.8f, -1.35f, 0xFFFFD6EA);
+        m_hair_bow.box(-1.3f, -10.4f, -1.3f, -0.6f, -7.6f, -0.5f, 0xFFE070A8);
+        m_hair_bow.box(3.4f, -10.8f, -1.4f, 6.2f, -7.2f, -0.4f, 0xFFFF8FC7);
+        m_hair_bow.box(4f, -10.2f, -1.5f, 5.6f, -7.8f, -1.35f, 0xFFFFD6EA);
+        m_hair_bow.box(5.8f, -10.4f, -1.3f, 6.5f, -7.6f, -0.5f, 0xFFE070A8);
+        m_hair_bow.child(2.6f, -8.2f, -0.8f, (c, o) -> { o[0] = (float) (-5 + c.swing*0.35 + c.bounce*0.35 - c.headPitch*0.28 + c.step()*1.40 + c.sin(0.07)*0.0); o[2] = (float) (c.roll*0.35); });
+        m_hair_bow.box(1.6f, -8.2f, -1.2f, 2.3f, -4.4f, -0.6f, 0xFFFF8FC7);
+        m_hair_bow.box(2.9f, -8.2f, -1.2f, 3.6f, -5f, -0.6f, 0xFFFF8FC7);
+        m_hair_bow.box(1.5f, -4.6f, -1.25f, 2.4f, -4f, -0.55f, 0xFFE070A8);
+        m_hair_bow.box(2.8f, -5.2f, -1.25f, 3.7f, -4.6f, -0.55f, 0xFFE070A8);
+        m_hair_bow.end();
+        m_hair_bow.end();
+        MODELS.put("hair_bow", m_hair_bow);
+
+    }
+
+    private static void backs() {
+        VoxelModel m_backpack = new VoxelModel();
+        m_backpack.box(-3.6f, 0.8f, 2f, 3.6f, 10.2f, 5.2f, 0xFF8B5A2B);
+        m_backpack.box(-3.4f, 10.2f, 2.2f, 3.4f, 10.6f, 5f, 0xFF6E4420);
+        m_backpack.box(-3.8f, 0.6f, 1.9f, 3.8f, 4.2f, 5.5f, 0xFF6E4420);
+        m_backpack.box(-0.7f, 3.4f, 5.5f, 0.7f, 4.8f, 5.8f, 0xFFF5C542);
+        m_backpack.box(-0.4f, 4.8f, 5.5f, 0.4f, 6.2f, 5.6f, 0xFF4A2E14);
+        m_backpack.box(-2.6f, 6.2f, 5.2f, 2.6f, 9.4f, 6.4f, 0xFF6E4420);
+        m_backpack.box(-2.7f, 6f, 5.2f, 2.7f, 6.6f, 6.6f, 0xFF4A2E14);
+        m_backpack.box(-3.3f, 0f, -2.3f, -2.3f, 8.6f, -2.05f, 0xFF4A2E14);
+        m_backpack.box(2.3f, 0f, -2.3f, 3.3f, 8.6f, -2.05f, 0xFF4A2E14);
+        m_backpack.box(-3.3f, -0.3f, -2.3f, -2.3f, 0.6f, 2f, 0xFF4A2E14);
+        m_backpack.box(2.3f, -0.3f, -2.3f, 3.3f, 0.6f, 2f, 0xFF4A2E14);
+        m_backpack.box(-3.4f, 7.2f, -2.35f, -2.2f, 7.8f, -2.1f, 0xFFD39B1F);
+        m_backpack.box(2.2f, 7.2f, -2.35f, 3.4f, 7.8f, -2.1f, 0xFFD39B1F);
+        m_backpack.box(-4.6f, -1.6f, 2.4f, 4.6f, 0.8f, 4.8f, 0xFF3D6EA5);
+        m_backpack.box(-4.7f, -1.2f, 2.3f, 4.7f, 0.4f, 4.9f, 0xFF345E8E);
+        m_backpack.box(-2.6f, -1.8f, 2.2f, -2f, 1f, 5f, 0xFF4A2E14);
+        m_backpack.box(2f, -1.8f, 2.2f, 2.6f, 1f, 5f, 0xFF4A2E14);
+        m_backpack.box(3.6f, 4f, 2.6f, 5f, 9.4f, 4.4f, 0xFF7FB3D5);
+        m_backpack.box(3.8f, 3.2f, 3f, 4.8f, 4f, 4f, 0xFF555555);
+        m_backpack.child(-2f, 9.4f, 6.4f, (c, o) -> { o[0] = (float) (c.swing*0.6 + c.bounce*0.6 + c.step()*14); o[2] = (float) (c.roll*0.8 + c.step()*10); });
+        m_backpack.box(-2.15f, 9.4f, 6.3f, -1.85f, 11f, 6.5f, 0xFFC0C0C0);
+        m_backpack.box(-2.6f, 11f, 5.8f, -1.4f, 12.2f, 7f, 0xFFFF6B6B);
+        m_backpack.end();
+        MODELS.put("backpack", m_backpack);
+
+        VoxelModel m_angel_wings = new VoxelModel();
+        m_angel_wings.child(-1.5f, 3f, 2.4f, (c, o) -> { o[1] = (float) (1*(26 + c.sin(0.09)*14 - c.swing*0.25 + c.bounce*0.2)); o[2] = (float) (c.roll*0.2); });
+        m_angel_wings.box(-9f, 0.6f, 2f, -1.5f, 3.4f, 3f, 0xFFFFFFFF);
+        m_angel_wings.box(-12f, -0.4f, 2.1f, -8f, 2.4f, 2.9f, 0xFFFFFFFF);
+        m_angel_wings.box(-11f, 3.4f, 2.1f, -2f, 6.2f, 2.9f, 0xFFEAF0F6);
+        m_angel_wings.box(-9.6f, 6.2f, 2.2f, -2f, 9f, 2.8f, 0xFFFFFFFF);
+        m_angel_wings.box(-7.4f, 9f, 2.3f, -2.4f, 11.8f, 2.7f, 0xFFD6DFE9);
+        m_angel_wings.box(-5.4f, 11.8f, 2.35f, -2.8f, 13.6f, 2.65f, 0xFFEAF0F6);
+        m_angel_wings.box(-4f, 6f, 2.15f, -2.8f, 10.6f, 2.85f, 0xFFD6DFE9);
+        m_angel_wings.box(-5.8f, 6.2f, 2.15f, -4.6f, 9.7f, 2.85f, 0xFFD6DFE9);
+        m_angel_wings.box(-7.6f, 6.4f, 2.15f, -6.4f, 8.8f, 2.85f, 0xFFD6DFE9);
+        m_angel_wings.box(-9.4f, 6.6f, 2.15f, -8.2f, 7.9f, 2.85f, 0xFFD6DFE9);
+        m_angel_wings.box(-11.2f, 6.8f, 2.15f, -10f, 7f, 2.85f, 0xFFD6DFE9);
+        m_angel_wings.child(-11f, 1f, 2.5f, (c, o) -> { o[1] = (float) (1*(c.sin(0.09)*5.6000000000000005)); });
+        m_angel_wings.box(-14f, -0.8f, 2.15f, -11f, 2f, 2.85f, 0xFFEAF0F6);
+        m_angel_wings.box(-15f, 2f, 2.2f, -13f, 5f, 2.8f, 0xFFD6DFE9);
+        m_angel_wings.end();
+        m_angel_wings.end();
+        m_angel_wings.child(1.5f, 3f, 2.4f, (c, o) -> { o[1] = (float) (-1*(26 + c.sin(0.09)*14 - c.swing*0.25 + c.bounce*0.2)); o[2] = (float) (c.roll*0.2); });
+        m_angel_wings.box(1.5f, 0.6f, 2f, 9f, 3.4f, 3f, 0xFFFFFFFF);
+        m_angel_wings.box(8f, -0.4f, 2.1f, 12f, 2.4f, 2.9f, 0xFFFFFFFF);
+        m_angel_wings.box(2f, 3.4f, 2.1f, 11f, 6.2f, 2.9f, 0xFFEAF0F6);
+        m_angel_wings.box(2f, 6.2f, 2.2f, 9.6f, 9f, 2.8f, 0xFFFFFFFF);
+        m_angel_wings.box(2.4f, 9f, 2.3f, 7.4f, 11.8f, 2.7f, 0xFFD6DFE9);
+        m_angel_wings.box(2.8f, 11.8f, 2.35f, 5.4f, 13.6f, 2.65f, 0xFFEAF0F6);
+        m_angel_wings.box(2.8f, 6f, 2.15f, 4f, 10.6f, 2.85f, 0xFFD6DFE9);
+        m_angel_wings.box(4.6f, 6.2f, 2.15f, 5.8f, 9.7f, 2.85f, 0xFFD6DFE9);
+        m_angel_wings.box(6.4f, 6.4f, 2.15f, 7.6f, 8.8f, 2.85f, 0xFFD6DFE9);
+        m_angel_wings.box(8.2f, 6.6f, 2.15f, 9.4f, 7.9f, 2.85f, 0xFFD6DFE9);
+        m_angel_wings.box(10f, 6.8f, 2.15f, 11.2f, 7f, 2.85f, 0xFFD6DFE9);
+        m_angel_wings.child(11f, 1f, 2.5f, (c, o) -> { o[1] = (float) (-1*(c.sin(0.09)*5.6000000000000005)); });
+        m_angel_wings.box(11f, -0.8f, 2.15f, 14f, 2f, 2.85f, 0xFFEAF0F6);
+        m_angel_wings.box(13f, 2f, 2.2f, 15f, 5f, 2.8f, 0xFFD6DFE9);
+        m_angel_wings.end();
+        m_angel_wings.end();
+        MODELS.put("angel_wings", m_angel_wings);
+
+        VoxelModel m_dragon_wings = new VoxelModel();
+        m_dragon_wings.child(-1.5f, 2f, 2.4f, (c, o) -> { o[1] = (float) (1*(24 + c.sin(0.16)*20 - c.swing*0.2)); o[2] = (float) (c.roll*0.2); });
+        m_dragon_wings.box(-7f, 0f, 2f, -1.5f, 1.2f, 3f, 0xFF2B1010);
+        m_dragon_wings.box(-4.6f, 1.2f, 2.3f, -2f, 8.4f, 2.7f, 0xFF7A1E1E);
+        m_dragon_wings.box(-7f, 1.2f, 2.3f, -4.6f, 11f, 2.7f, 0xFF962A2A);
+        m_dragon_wings.box(-4.8f, 1.2f, 2.2f, -4.4f, 11f, 2.8f, 0xFF2B1010);
+        m_dragon_wings.child(-7f, 0.6f, 2.5f, (c, o) -> { o[1] = (float) (1*(c.sin(0.16)*14 + 10)); });
+        m_dragon_wings.box(-12.6f, -0.6f, 2f, -7f, 0.6f, 3f, 0xFF2B1010);
+        m_dragon_wings.box(-13f, -2f, 2.1f, -12f, -0.6f, 2.9f, 0xFFE8DCC0);
+        m_dragon_wings.box(-9.6f, 0.6f, 2.3f, -7f, 12.2f, 2.7f, 0xFF7A1E1E);
+        m_dragon_wings.box(-12.4f, 0.6f, 2.3f, -9.6f, 8.2f, 2.7f, 0xFF962A2A);
+        m_dragon_wings.box(-9.8f, 0.6f, 2.2f, -9.4f, 12.4f, 2.8f, 0xFF2B1010);
+        m_dragon_wings.box(-12.6f, 0.6f, 2.2f, -12.2f, 8.6f, 2.8f, 0xFF2B1010);
+        m_dragon_wings.end();
+        m_dragon_wings.end();
+        m_dragon_wings.child(1.5f, 2f, 2.4f, (c, o) -> { o[1] = (float) (-1*(24 + c.sin(0.16)*20 - c.swing*0.2)); o[2] = (float) (c.roll*0.2); });
+        m_dragon_wings.box(1.5f, 0f, 2f, 7f, 1.2f, 3f, 0xFF2B1010);
+        m_dragon_wings.box(2f, 1.2f, 2.3f, 4.6f, 8.4f, 2.7f, 0xFF7A1E1E);
+        m_dragon_wings.box(4.6f, 1.2f, 2.3f, 7f, 11f, 2.7f, 0xFF962A2A);
+        m_dragon_wings.box(4.4f, 1.2f, 2.2f, 4.8f, 11f, 2.8f, 0xFF2B1010);
+        m_dragon_wings.child(7f, 0.6f, 2.5f, (c, o) -> { o[1] = (float) (-1*(c.sin(0.16)*14 + 10)); });
+        m_dragon_wings.box(7f, -0.6f, 2f, 12.6f, 0.6f, 3f, 0xFF2B1010);
+        m_dragon_wings.box(12f, -2f, 2.1f, 13f, -0.6f, 2.9f, 0xFFE8DCC0);
+        m_dragon_wings.box(7f, 0.6f, 2.3f, 9.6f, 12.2f, 2.7f, 0xFF7A1E1E);
+        m_dragon_wings.box(9.6f, 0.6f, 2.3f, 12.4f, 8.2f, 2.7f, 0xFF962A2A);
+        m_dragon_wings.box(9.4f, 0.6f, 2.2f, 9.8f, 12.4f, 2.8f, 0xFF2B1010);
+        m_dragon_wings.box(12.2f, 0.6f, 2.2f, 12.6f, 8.6f, 2.8f, 0xFF2B1010);
+        m_dragon_wings.end();
+        m_dragon_wings.end();
+        MODELS.put("dragon_wings", m_dragon_wings);
+
+        VoxelModel m_santa_sack = new VoxelModel();
+        m_santa_sack.box(-4.6f, -1f, -2.4f, -3.2f, 10f, -2.1f, 0xFF6E4420);
+        m_santa_sack.child(0f, 0.5f, 3f, (c, o) -> { o[0] = (float) (c.swing*0.25 + c.bounce*0.3 + c.step()*3); o[2] = (float) (c.roll*0.35); });
+        m_santa_sack.box(-4.2f, 1.4f, 2.2f, 3.4f, 9.6f, 7.2f, 0xFFB22222);
+        m_santa_sack.box(-3.6f, 0.4f, 2.6f, 2.8f, 1.4f, 6.8f, 0xFF961B1B);
+        m_santa_sack.box(-4.4f, 4f, 2.4f, 3.6f, 7f, 7.4f, 0xFFB22222);
+        m_santa_sack.box(-3.4f, 9.6f, 2.8f, 2.6f, 10.6f, 6.6f, 0xFF961B1B);
+        m_santa_sack.box(-2.8f, 2.2f, 7.2f, -1.2f, 3.8f, 7.4f, 0xFF961B1B);
+        m_santa_sack.box(0.4f, 5.6f, 7.4f, 2f, 7.2f, 7.6f, 0xFF961B1B);
+        m_santa_sack.box(-1.8f, 7.6f, 7.2f, -0.2f, 9.2f, 7.4f, 0xFF961B1B);
+        m_santa_sack.box(-1.6f, -0.6f, 3.6f, 1.2f, 0.4f, 5.8f, 0xFFD9B65C);
+        m_santa_sack.child(0f, -0.6f, 4.6f, (c, o) -> { o[0] = (float) (c.swing*0.2 + c.step()*6); o[2] = (float) (c.roll*0.3); });
+        m_santa_sack.box(-3.4f, -3.6f, 3.2f, -0.4f, -0.6f, 6f, 0xFF2E7D32);
+        m_santa_sack.box(-2.05f, -3.7f, 3.1f, -1.75f, -0.6f, 6.1f, 0xFFE53935);
+        m_santa_sack.box(-3.5f, -2.25f, 3.1f, -0.3f, -1.95f, 6.1f, 0xFFE53935);
+        m_santa_sack.box(-2.35f, -4.45f, 4.15f, -1.45f, -3.55f, 5.05f, 0xFFE53935);
+        m_santa_sack.box(0.2f, -4.2f, 3.8f, 3.2f, -0.8f, 6.6f, 0xFF1E88E5);
+        m_santa_sack.box(0.2f, -2.65f, 3.7f, 3.2f, -2.35f, 6.7f, 0xFFF5C542);
+        m_santa_sack.box(1.55f, -4.3f, 3.7f, 1.85f, -0.8f, 6.7f, 0xFFF5C542);
+        m_santa_sack.box(1.25f, -5.05f, 4.75f, 2.15f, -4.15f, 5.65f, 0xFFFFE27A);
+        m_santa_sack.box(-0.6f, -5.2f, 5.2f, 0.8f, -2.6f, 6.6f, 0xFFF5F5F5);
+        m_santa_sack.end();
+        m_santa_sack.end();
+        MODELS.put("santa_sack", m_santa_sack);
+
+        VoxelModel m_jetpack = new VoxelModel();
+        m_jetpack.box(-3.6f, 1f, 2f, -0.4f, 10f, 5.2f, 0xFFB0B5BC);
+        m_jetpack.box(-3.6f, 0f, 2f, -0.4f, 1f, 5.2f, 0xFFE53935);
+        m_jetpack.box(-3.7f, 4.4f, 1.9f, -0.3f, 5f, 5.3f, 0xFFE53935);
+        m_jetpack.box(-3f, 10f, 2.6f, -1f, 11.6f, 4.6f, 0xFF4A4E54);
+        m_jetpack.box(-2.6f, 11.6f, 3f, -1.4f, 12f, 4.2f, 0xFF2E3238);
+        m_jetpack.box(0.4f, 1f, 2f, 3.6f, 10f, 5.2f, 0xFFB0B5BC);
+        m_jetpack.box(0.4f, 0f, 2f, 3.6f, 1f, 5.2f, 0xFFE53935);
+        m_jetpack.box(0.3f, 4.4f, 1.9f, 3.7f, 5f, 5.3f, 0xFFE53935);
+        m_jetpack.box(1f, 10f, 2.6f, 3f, 11.6f, 4.6f, 0xFF4A4E54);
+        m_jetpack.box(1.4f, 11.6f, 3f, 2.6f, 12f, 4.2f, 0xFF2E3238);
+        m_jetpack.box(-0.4f, 2f, 2.4f, 0.4f, 9f, 4.6f, 0xFF6F747A);
+        m_jetpack.box(-2f, 2f, 5.2f, 2f, 4f, 5.6f, 0xFF3A3E44);
+        m_jetpack.glow(-1.6f, 2.4f, 5.6f, -0.2f, 3.6f, 5.7f, 0xFF4DF0FF);
+        m_jetpack.glow(0.4f, 2.4f, 5.6f, 1.6f, 3.6f, 5.7f, 0xFF7CFF6B);
+        m_jetpack.box(-3.4f, 5.5f, 4.4f, -2.6f, 9.6f, 5.4f, 0xFF2E3238);
+        m_jetpack.box(2.6f, 5.5f, 4.4f, 3.4f, 9.6f, 5.4f, 0xFF2E3238);
+        m_jetpack.child(-2f, 12f, 3.6f, (c, o) -> { o[4] = (float) (c.sin(1.7)*0.2); o[6] = (float) (c.sin(2.3)*0.18 + c.limb*0.4 - c.bounce*0.006); });
+        m_jetpack.glow(-2.7f, 12f, 2.9f, -1.3f, 14.4f, 4.3f, 0xFFFF9A1F);
+        m_jetpack.glow(-2.4f, 14.4f, 3.2f, -1.6f, 15.8f, 4f, 0xFFFFE25A);
+        m_jetpack.glow(-2.2f, 15.8f, 3.4f, -1.8f, 16.6f, 3.8f, 0xFFFFFFFF);
+        m_jetpack.end();
+        m_jetpack.child(2f, 12f, 3.6f, (c, o) -> { o[4] = (float) (c.sin(1.7)*0.2); o[6] = (float) (c.sin(2.3)*0.18 + c.limb*0.4 - c.bounce*0.006); });
+        m_jetpack.glow(1.3f, 12f, 2.9f, 2.7f, 14.4f, 4.3f, 0xFFFF9A1F);
+        m_jetpack.glow(1.6f, 14.4f, 3.2f, 2.4f, 15.8f, 4f, 0xFFFFE25A);
+        m_jetpack.glow(1.8f, 15.8f, 3.4f, 2.2f, 16.6f, 3.8f, 0xFFFFFFFF);
+        m_jetpack.end();
+        MODELS.put("jetpack", m_jetpack);
+
+        VoxelModel m_royal_cape = new VoxelModel();
+        m_royal_cape.box(-5.2f, -0.8f, -2.6f, 5.2f, 1.6f, 3.6f, 0xFFF6F6F6);
+        m_royal_cape.box(-4.3f, -0.2f, -2.7f, -3.7f, 0.8f, -2.6f, 0xFF1E1E24);
+        m_royal_cape.box(-1.8f, -0.2f, -2.7f, -1.2f, 0.8f, -2.6f, 0xFF1E1E24);
+        m_royal_cape.box(1.2f, -0.2f, -2.7f, 1.8f, 0.8f, -2.6f, 0xFF1E1E24);
+        m_royal_cape.box(3.7f, -0.2f, -2.7f, 4.3f, 0.8f, -2.6f, 0xFF1E1E24);
+        m_royal_cape.box(-3.3f, -0.2f, 3.6f, -2.7f, 0.8f, 3.7f, 0xFF1E1E24);
+        m_royal_cape.box(-0.3f, -0.2f, 3.6f, 0.3f, 0.8f, 3.7f, 0xFF1E1E24);
+        m_royal_cape.box(2.7f, -0.2f, 3.6f, 3.3f, 0.8f, 3.7f, 0xFF1E1E24);
+        m_royal_cape.box(-0.65f, 0.55f, -3.4f, 0.65f, 1.85f, -2.1f, 0xFFF5C542);
+        m_royal_cape.glow(-0.35f, 0.85f, -3.45f, 0.35f, 1.55f, -3.35f, 0xFFE0115F);
+        m_royal_cape.child(0f, 1f, 2.6f, (c, o) -> { o[0] = (float) (6 + c.swing*0.6 + c.bounce*0.5 + c.limb*12); o[2] = (float) (c.roll*0.3); });
+        m_royal_cape.box(-5f, 1f, 2.1f, 5f, 6.2f, 3f, 0xFF8E1B2A);
+        m_royal_cape.box(-5.1f, 1f, 2.05f, -4.4f, 6.2f, 3.05f, 0xFFF5C542);
+        m_royal_cape.box(4.4f, 1f, 2.05f, 5.1f, 6.2f, 3.05f, 0xFFF5C542);
+        m_royal_cape.child(0f, 6.2f, 2.55f, (c, o) -> { o[0] = (float) (c.swing*0.3 + c.bounce*0.3 + c.step()*4 + c.sin(0.11)*2); o[2] = (float) (c.roll*0.25); });
+        m_royal_cape.box(-5.3f, 6.2f, 2.1f, 5.3f, 11.4f, 3f, 0xFF7A1424);
+        m_royal_cape.box(-5.4f, 6.2f, 2.05f, -4.7f, 11.4f, 3.05f, 0xFFF5C542);
+        m_royal_cape.box(4.7f, 6.2f, 2.05f, 5.4f, 11.4f, 3.05f, 0xFFF5C542);
+        m_royal_cape.box(-1.6f, 7f, 3f, 1.6f, 10.4f, 3.15f, 0xFFF5C542);
+        m_royal_cape.box(-1f, 7.6f, 3.15f, 1f, 9.8f, 3.25f, 0xFF5A0F1A);
+        m_royal_cape.child(0f, 11.4f, 2.55f, (c, o) -> { o[0] = (float) (c.swing*0.3 + c.bounce*0.35 + c.step()*6 + c.sin(0.13)*3); o[2] = (float) (c.roll*0.3); });
+        m_royal_cape.box(-5.6f, 11.4f, 2.1f, 5.6f, 16f, 3f, 0xFF8E1B2A);
+        m_royal_cape.box(-5.7f, 11.4f, 2.05f, -5f, 16f, 3.05f, 0xFFF5C542);
+        m_royal_cape.box(5f, 11.4f, 2.05f, 5.7f, 16f, 3.05f, 0xFFF5C542);
+        m_royal_cape.box(-5.7f, 15.2f, 2.05f, 5.7f, 16.1f, 3.05f, 0xFFF5C542);
+        m_royal_cape.end();
+        m_royal_cape.end();
+        m_royal_cape.end();
+        MODELS.put("royal_cape", m_royal_cape);
+
+        VoxelModel m_teddy_pack = new VoxelModel();
+        m_teddy_pack.box(-3f, 3f, 2f, 3f, 10.4f, 5.4f, 0xFFB07A4A);
+        m_teddy_pack.box(-2f, 5f, 5.4f, 2f, 9.4f, 5.7f, 0xFFE3C29B);
+        m_teddy_pack.box(-4.6f, 2f, 2.6f, -3f, 4f, 4.6f, 0xFF9A6638);
+        m_teddy_pack.box(3f, 2f, 2.6f, 4.6f, 4f, 4.6f, 0xFF9A6638);
+        m_teddy_pack.box(-3.2f, 9.4f, 2.6f, -1.4f, 12f, 4.8f, 0xFF9A6638);
+        m_teddy_pack.box(1.4f, 9.4f, 2.6f, 3.2f, 12f, 4.8f, 0xFF9A6638);
+        m_teddy_pack.child(0f, 3f, 3.6f, (c, o) -> { o[0] = (float) (c.swing*0.15 + c.step()*5 + c.twitch(120)*12); o[2] = (float) (c.roll*0.3 + c.sin(0.05)*4); });
+        m_teddy_pack.box(-3f, -2.6f, 1.8f, 3f, 3f, 5.8f, 0xFFB07A4A);
+        m_teddy_pack.box(-3.6f, -3.8f, 3f, -1.8f, -2f, 4.6f, 0xFF9A6638);
+        m_teddy_pack.box(1.8f, -3.8f, 3f, 3.6f, -2f, 4.6f, 0xFF9A6638);
+        m_teddy_pack.box(-3f, -3.4f, 2.9f, -2.4f, -2.4f, 3f, 0xFFE3C29B);
+        m_teddy_pack.box(2.4f, -3.4f, 2.9f, 3f, -2.4f, 3f, 0xFFE3C29B);
+        m_teddy_pack.box(-1.2f, 0f, 5.8f, 1.2f, 1.8f, 6.6f, 0xFFE3C29B);
+        m_teddy_pack.box(-0.5f, 0.2f, 6.6f, 0.5f, 0.8f, 6.8f, 0xFF1E1E24);
+        m_teddy_pack.box(-2f, -1.2f, 5.8f, -1.2f, -0.4f, 5.95f, 0xFF1E1E24);
+        m_teddy_pack.box(1.2f, -1.2f, 5.8f, 2f, -0.4f, 5.95f, 0xFF1E1E24);
+        m_teddy_pack.box(-1f, 3f, 4.6f, 1f, 3.8f, 6.2f, 0xFFE53935);
+        m_teddy_pack.end();
+        m_teddy_pack.box(-4f, 0f, -2.3f, -3f, 8f, -2.05f, 0xFF6E4420);
+        m_teddy_pack.box(3f, 0f, -2.3f, 4f, 8f, -2.05f, 0xFF6E4420);
+        MODELS.put("teddy_pack", m_teddy_pack);
+
+        VoxelModel m_guitar = new VoxelModel();
+        m_guitar.child(0f, 6f, 3.4f, (c, o) -> { o[0] = (float) (c.swing*0.08 + c.step()*2); o[2] = (float) (35 + c.roll*0.15); });
+        m_guitar.box(-3.4f, 6f, 2.4f, 3.4f, 13f, 4f, 0xFFC8843A);
+        m_guitar.box(-2.7f, 2f, 2.4f, 2.7f, 6f, 4f, 0xFFC8843A);
+        m_guitar.box(-2.2f, 1f, 2.4f, 2.2f, 2f, 4f, 0xFFAF6E2A);
+        m_guitar.box(-1.3f, 4.6f, 4f, 1.3f, 7.2f, 4.1f, 0xFF4A2E14);
+        m_guitar.box(-1.8f, 9.6f, 4f, 1.8f, 10.4f, 4.3f, 0xFF4A2E14);
+        m_guitar.box(-0.6f, -10f, 2.8f, 0.6f, 1f, 3.8f, 0xFF5A3A1E);
+        m_guitar.box(-1f, -13f, 2.6f, 1f, -10f, 4f, 0xFF4A2E14);
+        m_guitar.box(-1.6f, -12.6f, 3f, -1f, -12.2f, 3.4f, 0xFFD0D0D0);
+        m_guitar.box(1f, -12.6f, 3f, 1.6f, -12.2f, 3.4f, 0xFFD0D0D0);
+        m_guitar.box(-1.6f, -11.6f, 3f, -1f, -11.2f, 3.4f, 0xFFD0D0D0);
+        m_guitar.box(1f, -11.6f, 3f, 1.6f, -11.2f, 3.4f, 0xFFD0D0D0);
+        m_guitar.box(-1.6f, -10.6f, 3f, -1f, -10.2f, 3.4f, 0xFFD0D0D0);
+        m_guitar.box(1f, -10.6f, 3f, 1.6f, -10.2f, 3.4f, 0xFFD0D0D0);
+        m_guitar.box(-0.5f, -10f, 4.1f, -0.4f, 9.8f, 4.15f, 0xFFE8E8E8);
+        m_guitar.box(-0.2f, -10f, 4.1f, -0.1f, 9.8f, 4.15f, 0xFFE8E8E8);
+        m_guitar.box(0.1f, -10f, 4.1f, 0.2f, 9.8f, 4.15f, 0xFFE8E8E8);
+        m_guitar.box(0.4f, -10f, 4.1f, 0.5f, 9.8f, 4.15f, 0xFFE8E8E8);
+        m_guitar.end();
+        m_guitar.box(-4.6f, -0.6f, -2.35f, -3.4f, 1f, 2.2f, 0xFF222222);
+        m_guitar.box(2.8f, 9f, -2.35f, 4.2f, 10.4f, -2.05f, 0xFF222222);
+        m_guitar.box(-4.2f, 1f, -2.35f, -3f, 2.6f, -2.05f, 0xFF222222);
+        m_guitar.box(-2.9f, 2.5f, -2.35f, -1.7f, 4.1f, -2.05f, 0xFF222222);
+        m_guitar.box(-1.6f, 4f, -2.35f, -0.4f, 5.6f, -2.05f, 0xFF222222);
+        m_guitar.box(-0.3f, 5.5f, -2.35f, 0.9f, 7.1f, -2.05f, 0xFF222222);
+        m_guitar.box(1f, 7f, -2.35f, 2.2f, 8.6f, -2.05f, 0xFF222222);
+        m_guitar.box(2.3f, 8.5f, -2.35f, 3.5f, 10.1f, -2.05f, 0xFF222222);
+        MODELS.put("guitar", m_guitar);
+
+    }
+
+    private static void clothes() {
+        VoxelModel c_femboy_pink_head = new VoxelModel();
+        c_femboy_pink_head.box(-4.35f, -1.1f, -4.35f, 4.35f, -0.2f, 4.35f, 0xFF1A1A1F);
+        c_femboy_pink_head.child(0f, -0.2f, -4.45f, (c, o) -> { o[0] = (float) (-c.step()*8 - c.swing*0.15 - c.headPitch*0.6); o[2] = (float) (c.roll*0.3); });
+        c_femboy_pink_head.box(-0.15f, -0.2f, -4.55f, 0.15f, 0.6f, -4.4f, 0xFFC0C0C0);
+        c_femboy_pink_head.glow(-0.9f, 0.6f, -4.65f, -0.1f, 1.2f, -4.4f, 0xFFFF4D9A);
+        c_femboy_pink_head.glow(0.1f, 0.6f, -4.65f, 0.9f, 1.2f, -4.4f, 0xFFFF4D9A);
+        c_femboy_pink_head.glow(-0.6f, 1.2f, -4.65f, 0.6f, 1.6f, -4.4f, 0xFFFF4D9A);
+        c_femboy_pink_head.glow(-0.2f, 1.6f, -4.65f, 0.2f, 1.9f, -4.4f, 0xFFFF4D9A);
+        c_femboy_pink_head.end();
+        VoxelModel c_femboy_pink_body = new VoxelModel();
+        c_femboy_pink_body.box(-4.5f, 9.6f, -2.55f, 4.5f, 11f, 2.55f, 0xFFE070A8);
+        c_femboy_pink_body.box(-0.6f, 9.8f, -2.7f, 0.6f, 10.8f, -2.55f, 0xFFF5F5F5);
+        c_femboy_pink_body.child(0f, 11f, -3f, (c, o) -> { o[0] = (float) (-6 - Math.abs(c.step())*18 + c.bounce*0.05); });
+        c_femboy_pink_body.box(-4.7f, 11f, -3f, 4.7f, 15.2f, -2.5f, 0xFFFF8FC7);
+        c_femboy_pink_body.box(-3.85f, 11f, -3.05f, -3.15f, 15.2f, -2.5f, 0xFFE070A8);
+        c_femboy_pink_body.box(-1.55f, 11f, -3.05f, -0.85f, 15.2f, -2.5f, 0xFFE070A8);
+        c_femboy_pink_body.box(0.85f, 11f, -3.05f, 1.55f, 15.2f, -2.5f, 0xFFE070A8);
+        c_femboy_pink_body.box(3.15f, 11f, -3.05f, 3.85f, 15.2f, -2.5f, 0xFFE070A8);
+        c_femboy_pink_body.box(-4.7f, 14.4f, -3.06f, 4.7f, 15.2f, -2.44f, 0xFFFFFFFF);
+        c_femboy_pink_body.end();
+        c_femboy_pink_body.child(0f, 11f, 3f, (c, o) -> { o[0] = (float) (6 + Math.abs(c.step())*14 + c.swing*0.15 + c.bounce*0.05); });
+        c_femboy_pink_body.box(-4.7f, 11f, 2.5f, 4.7f, 15.2f, 3f, 0xFFFF8FC7);
+        c_femboy_pink_body.box(-3.85f, 11f, 2.5f, -3.15f, 15.2f, 3.05f, 0xFFE070A8);
+        c_femboy_pink_body.box(-1.55f, 11f, 2.5f, -0.85f, 15.2f, 3.05f, 0xFFE070A8);
+        c_femboy_pink_body.box(0.85f, 11f, 2.5f, 1.55f, 15.2f, 3.05f, 0xFFE070A8);
+        c_femboy_pink_body.box(3.15f, 11f, 2.5f, 3.85f, 15.2f, 3.05f, 0xFFE070A8);
+        c_femboy_pink_body.box(-4.7f, 14.4f, 2.44f, 4.7f, 15.2f, 3.06f, 0xFFFFFFFF);
+        c_femboy_pink_body.end();
+        c_femboy_pink_body.child(-5.2f, 11f, 0f, (c, o) -> { o[2] = (float) (7 + Math.abs(c.step())*6 + c.roll*0.1); });
+        c_femboy_pink_body.box(-5.2f, 11f, -2.7f, -4.6f, 15.2f, 2.7f, 0xFFFF8FC7);
+        c_femboy_pink_body.box(-5.25f, 14.4f, -2.7f, -4.55f, 15.2f, 2.7f, 0xFFFFFFFF);
+        c_femboy_pink_body.end();
+        c_femboy_pink_body.child(5.2f, 11f, 0f, (c, o) -> { o[2] = (float) (-7 - Math.abs(c.step())*6 + c.roll*0.1); });
+        c_femboy_pink_body.box(4.6f, 11f, -2.7f, 5.2f, 15.2f, 2.7f, 0xFFFF8FC7);
+        c_femboy_pink_body.box(4.55f, 14.4f, -2.7f, 5.25f, 15.2f, 2.7f, 0xFFFFFFFF);
+        c_femboy_pink_body.end();
+        VoxelModel c_femboy_pink_rl = new VoxelModel();
+        c_femboy_pink_rl.box(-2.35f, 4f, -2.35f, 2.35f, 5f, 2.35f, 0xFFFFB3D9);
+        c_femboy_pink_rl.box(-2.35f, 5f, -2.35f, 2.35f, 6f, 2.35f, 0xFFFFFFFF);
+        c_femboy_pink_rl.box(-2.35f, 6f, -2.35f, 2.35f, 7f, 2.35f, 0xFFFFB3D9);
+        c_femboy_pink_rl.box(-2.35f, 7f, -2.35f, 2.35f, 8f, 2.35f, 0xFFFFFFFF);
+        c_femboy_pink_rl.box(-2.35f, 8f, -2.35f, 2.35f, 9f, 2.35f, 0xFFFFB3D9);
+        c_femboy_pink_rl.box(-2.35f, 9f, -2.35f, 2.35f, 10f, 2.35f, 0xFFFFFFFF);
+        c_femboy_pink_rl.box(-2.35f, 10f, -2.35f, 2.35f, 11f, 2.35f, 0xFFFFB3D9);
+        c_femboy_pink_rl.box(-2.35f, 11f, -2.35f, 2.35f, 12f, 2.35f, 0xFFFFFFFF);
+        c_femboy_pink_rl.box(-2.35f, 12f, -2.35f, 2.35f, 12.3f, 2.35f, 0xFFFFB3D9);
+        c_femboy_pink_rl.box(-2.45f, 3f, -2.45f, 2.45f, 4f, 2.45f, 0xFFFF8FC7);
+        c_femboy_pink_rl.box(-2.7f, 3f, -0.4f, -2.45f, 4f, 0.4f, 0xFFE070A8);
+        c_femboy_pink_rl.box(-2.65f, 2.8f, -1.2f, -2.5f, 4.2f, 1.2f, 0xFFFF8FC7);
+        VoxelModel c_femboy_pink_ll = new VoxelModel();
+        c_femboy_pink_ll.box(-2.35f, 4f, -2.35f, 2.35f, 5f, 2.35f, 0xFFFFB3D9);
+        c_femboy_pink_ll.box(-2.35f, 5f, -2.35f, 2.35f, 6f, 2.35f, 0xFFFFFFFF);
+        c_femboy_pink_ll.box(-2.35f, 6f, -2.35f, 2.35f, 7f, 2.35f, 0xFFFFB3D9);
+        c_femboy_pink_ll.box(-2.35f, 7f, -2.35f, 2.35f, 8f, 2.35f, 0xFFFFFFFF);
+        c_femboy_pink_ll.box(-2.35f, 8f, -2.35f, 2.35f, 9f, 2.35f, 0xFFFFB3D9);
+        c_femboy_pink_ll.box(-2.35f, 9f, -2.35f, 2.35f, 10f, 2.35f, 0xFFFFFFFF);
+        c_femboy_pink_ll.box(-2.35f, 10f, -2.35f, 2.35f, 11f, 2.35f, 0xFFFFB3D9);
+        c_femboy_pink_ll.box(-2.35f, 11f, -2.35f, 2.35f, 12f, 2.35f, 0xFFFFFFFF);
+        c_femboy_pink_ll.box(-2.35f, 12f, -2.35f, 2.35f, 12.3f, 2.35f, 0xFFFFB3D9);
+        c_femboy_pink_ll.box(-2.45f, 3f, -2.45f, 2.45f, 4f, 2.45f, 0xFFFF8FC7);
+        c_femboy_pink_ll.box(2.45f, 3f, -0.4f, 2.7f, 4f, 0.4f, 0xFFE070A8);
+        c_femboy_pink_ll.box(2.5f, 2.8f, -1.2f, 2.65f, 4.2f, 1.2f, 0xFFFF8FC7);
+        CLOTHES.put("femboy_pink", new VoxelModel[]{c_femboy_pink_head, c_femboy_pink_body, null, null, c_femboy_pink_rl, c_femboy_pink_ll});
+
+        VoxelModel c_femboy_black_head = new VoxelModel();
+        c_femboy_black_head.box(-4.35f, -1.1f, -4.35f, 4.35f, -0.2f, 4.35f, 0xFF1A1A1F);
+        c_femboy_black_head.child(0f, -0.2f, -4.45f, (c, o) -> { o[0] = (float) (-c.step()*8 - c.swing*0.15 - c.headPitch*0.6); o[2] = (float) (c.roll*0.3); });
+        c_femboy_black_head.box(-0.15f, -0.2f, -4.55f, 0.15f, 0.6f, -4.4f, 0xFFC0C0C0);
+        c_femboy_black_head.glow(-0.9f, 0.6f, -4.65f, -0.1f, 1.2f, -4.4f, 0xFFFF4D9A);
+        c_femboy_black_head.glow(0.1f, 0.6f, -4.65f, 0.9f, 1.2f, -4.4f, 0xFFFF4D9A);
+        c_femboy_black_head.glow(-0.6f, 1.2f, -4.65f, 0.6f, 1.6f, -4.4f, 0xFFFF4D9A);
+        c_femboy_black_head.glow(-0.2f, 1.6f, -4.65f, 0.2f, 1.9f, -4.4f, 0xFFFF4D9A);
+        c_femboy_black_head.end();
+        VoxelModel c_femboy_black_body = new VoxelModel();
+        c_femboy_black_body.box(-4.5f, 9.6f, -2.55f, 4.5f, 11f, 2.55f, 0xFF3A3A44);
+        c_femboy_black_body.box(-0.6f, 9.8f, -2.7f, 0.6f, 10.8f, -2.55f, 0xFFF5F5F5);
+        c_femboy_black_body.child(0f, 11f, -3f, (c, o) -> { o[0] = (float) (-6 - Math.abs(c.step())*18 + c.bounce*0.05); });
+        c_femboy_black_body.box(-4.7f, 11f, -3f, 4.7f, 15.2f, -2.5f, 0xFF2B2B33);
+        c_femboy_black_body.box(-3.85f, 11f, -3.05f, -3.15f, 15.2f, -2.5f, 0xFF3A3A44);
+        c_femboy_black_body.box(-1.55f, 11f, -3.05f, -0.85f, 15.2f, -2.5f, 0xFF3A3A44);
+        c_femboy_black_body.box(0.85f, 11f, -3.05f, 1.55f, 15.2f, -2.5f, 0xFF3A3A44);
+        c_femboy_black_body.box(3.15f, 11f, -3.05f, 3.85f, 15.2f, -2.5f, 0xFF3A3A44);
+        c_femboy_black_body.box(-4.7f, 14.4f, -3.06f, 4.7f, 15.2f, -2.44f, 0xFFFFFFFF);
+        c_femboy_black_body.end();
+        c_femboy_black_body.child(0f, 11f, 3f, (c, o) -> { o[0] = (float) (6 + Math.abs(c.step())*14 + c.swing*0.15 + c.bounce*0.05); });
+        c_femboy_black_body.box(-4.7f, 11f, 2.5f, 4.7f, 15.2f, 3f, 0xFF2B2B33);
+        c_femboy_black_body.box(-3.85f, 11f, 2.5f, -3.15f, 15.2f, 3.05f, 0xFF3A3A44);
+        c_femboy_black_body.box(-1.55f, 11f, 2.5f, -0.85f, 15.2f, 3.05f, 0xFF3A3A44);
+        c_femboy_black_body.box(0.85f, 11f, 2.5f, 1.55f, 15.2f, 3.05f, 0xFF3A3A44);
+        c_femboy_black_body.box(3.15f, 11f, 2.5f, 3.85f, 15.2f, 3.05f, 0xFF3A3A44);
+        c_femboy_black_body.box(-4.7f, 14.4f, 2.44f, 4.7f, 15.2f, 3.06f, 0xFFFFFFFF);
+        c_femboy_black_body.end();
+        c_femboy_black_body.child(-5.2f, 11f, 0f, (c, o) -> { o[2] = (float) (7 + Math.abs(c.step())*6 + c.roll*0.1); });
+        c_femboy_black_body.box(-5.2f, 11f, -2.7f, -4.6f, 15.2f, 2.7f, 0xFF2B2B33);
+        c_femboy_black_body.box(-5.25f, 14.4f, -2.7f, -4.55f, 15.2f, 2.7f, 0xFFFFFFFF);
+        c_femboy_black_body.end();
+        c_femboy_black_body.child(5.2f, 11f, 0f, (c, o) -> { o[2] = (float) (-7 - Math.abs(c.step())*6 + c.roll*0.1); });
+        c_femboy_black_body.box(4.6f, 11f, -2.7f, 5.2f, 15.2f, 2.7f, 0xFF2B2B33);
+        c_femboy_black_body.box(4.55f, 14.4f, -2.7f, 5.25f, 15.2f, 2.7f, 0xFFFFFFFF);
+        c_femboy_black_body.end();
+        VoxelModel c_femboy_black_rl = new VoxelModel();
+        c_femboy_black_rl.box(-2.35f, 4f, -2.35f, 2.35f, 5f, 2.35f, 0xFF1E1E24);
+        c_femboy_black_rl.box(-2.35f, 5f, -2.35f, 2.35f, 6f, 2.35f, 0xFFFFFFFF);
+        c_femboy_black_rl.box(-2.35f, 6f, -2.35f, 2.35f, 7f, 2.35f, 0xFF1E1E24);
+        c_femboy_black_rl.box(-2.35f, 7f, -2.35f, 2.35f, 8f, 2.35f, 0xFFFFFFFF);
+        c_femboy_black_rl.box(-2.35f, 8f, -2.35f, 2.35f, 9f, 2.35f, 0xFF1E1E24);
+        c_femboy_black_rl.box(-2.35f, 9f, -2.35f, 2.35f, 10f, 2.35f, 0xFFFFFFFF);
+        c_femboy_black_rl.box(-2.35f, 10f, -2.35f, 2.35f, 11f, 2.35f, 0xFF1E1E24);
+        c_femboy_black_rl.box(-2.35f, 11f, -2.35f, 2.35f, 12f, 2.35f, 0xFFFFFFFF);
+        c_femboy_black_rl.box(-2.35f, 12f, -2.35f, 2.35f, 12.3f, 2.35f, 0xFF1E1E24);
+        c_femboy_black_rl.box(-2.45f, 3f, -2.45f, 2.45f, 4f, 2.45f, 0xFF1E1E24);
+        c_femboy_black_rl.box(-2.7f, 3f, -0.4f, -2.45f, 4f, 0.4f, 0xFFE070A8);
+        c_femboy_black_rl.box(-2.65f, 2.8f, -1.2f, -2.5f, 4.2f, 1.2f, 0xFFFF8FC7);
+        VoxelModel c_femboy_black_ll = new VoxelModel();
+        c_femboy_black_ll.box(-2.35f, 4f, -2.35f, 2.35f, 5f, 2.35f, 0xFF1E1E24);
+        c_femboy_black_ll.box(-2.35f, 5f, -2.35f, 2.35f, 6f, 2.35f, 0xFFFFFFFF);
+        c_femboy_black_ll.box(-2.35f, 6f, -2.35f, 2.35f, 7f, 2.35f, 0xFF1E1E24);
+        c_femboy_black_ll.box(-2.35f, 7f, -2.35f, 2.35f, 8f, 2.35f, 0xFFFFFFFF);
+        c_femboy_black_ll.box(-2.35f, 8f, -2.35f, 2.35f, 9f, 2.35f, 0xFF1E1E24);
+        c_femboy_black_ll.box(-2.35f, 9f, -2.35f, 2.35f, 10f, 2.35f, 0xFFFFFFFF);
+        c_femboy_black_ll.box(-2.35f, 10f, -2.35f, 2.35f, 11f, 2.35f, 0xFF1E1E24);
+        c_femboy_black_ll.box(-2.35f, 11f, -2.35f, 2.35f, 12f, 2.35f, 0xFFFFFFFF);
+        c_femboy_black_ll.box(-2.35f, 12f, -2.35f, 2.35f, 12.3f, 2.35f, 0xFF1E1E24);
+        c_femboy_black_ll.box(-2.45f, 3f, -2.45f, 2.45f, 4f, 2.45f, 0xFF1E1E24);
+        c_femboy_black_ll.box(2.45f, 3f, -0.4f, 2.7f, 4f, 0.4f, 0xFFE070A8);
+        c_femboy_black_ll.box(2.5f, 2.8f, -1.2f, 2.65f, 4.2f, 1.2f, 0xFFFF8FC7);
+        CLOTHES.put("femboy_black", new VoxelModel[]{c_femboy_black_head, c_femboy_black_body, null, null, c_femboy_black_rl, c_femboy_black_ll});
+
+        VoxelModel c_thigh_socks_rl = new VoxelModel();
+        c_thigh_socks_rl.box(-2.35f, 4f, -2.35f, 2.35f, 5f, 2.35f, 0xFFFFB3D9);
+        c_thigh_socks_rl.box(-2.35f, 5f, -2.35f, 2.35f, 6f, 2.35f, 0xFFFFFFFF);
+        c_thigh_socks_rl.box(-2.35f, 6f, -2.35f, 2.35f, 7f, 2.35f, 0xFFFFB3D9);
+        c_thigh_socks_rl.box(-2.35f, 7f, -2.35f, 2.35f, 8f, 2.35f, 0xFFFFFFFF);
+        c_thigh_socks_rl.box(-2.35f, 8f, -2.35f, 2.35f, 9f, 2.35f, 0xFFFFB3D9);
+        c_thigh_socks_rl.box(-2.35f, 9f, -2.35f, 2.35f, 10f, 2.35f, 0xFFFFFFFF);
+        c_thigh_socks_rl.box(-2.35f, 10f, -2.35f, 2.35f, 11f, 2.35f, 0xFFFFB3D9);
+        c_thigh_socks_rl.box(-2.35f, 11f, -2.35f, 2.35f, 12f, 2.35f, 0xFFFFFFFF);
+        c_thigh_socks_rl.box(-2.35f, 12f, -2.35f, 2.35f, 12.3f, 2.35f, 0xFFFFB3D9);
+        c_thigh_socks_rl.box(-2.45f, 3f, -2.45f, 2.45f, 4f, 2.45f, 0xFFFF8FC7);
+        c_thigh_socks_rl.box(-2.7f, 3f, -0.4f, -2.45f, 4f, 0.4f, 0xFFE070A8);
+        c_thigh_socks_rl.box(-2.65f, 2.8f, -1.2f, -2.5f, 4.2f, 1.2f, 0xFFFF8FC7);
+        VoxelModel c_thigh_socks_ll = new VoxelModel();
+        c_thigh_socks_ll.box(-2.35f, 4f, -2.35f, 2.35f, 5f, 2.35f, 0xFFFFB3D9);
+        c_thigh_socks_ll.box(-2.35f, 5f, -2.35f, 2.35f, 6f, 2.35f, 0xFFFFFFFF);
+        c_thigh_socks_ll.box(-2.35f, 6f, -2.35f, 2.35f, 7f, 2.35f, 0xFFFFB3D9);
+        c_thigh_socks_ll.box(-2.35f, 7f, -2.35f, 2.35f, 8f, 2.35f, 0xFFFFFFFF);
+        c_thigh_socks_ll.box(-2.35f, 8f, -2.35f, 2.35f, 9f, 2.35f, 0xFFFFB3D9);
+        c_thigh_socks_ll.box(-2.35f, 9f, -2.35f, 2.35f, 10f, 2.35f, 0xFFFFFFFF);
+        c_thigh_socks_ll.box(-2.35f, 10f, -2.35f, 2.35f, 11f, 2.35f, 0xFFFFB3D9);
+        c_thigh_socks_ll.box(-2.35f, 11f, -2.35f, 2.35f, 12f, 2.35f, 0xFFFFFFFF);
+        c_thigh_socks_ll.box(-2.35f, 12f, -2.35f, 2.35f, 12.3f, 2.35f, 0xFFFFB3D9);
+        c_thigh_socks_ll.box(-2.45f, 3f, -2.45f, 2.45f, 4f, 2.45f, 0xFFFF8FC7);
+        c_thigh_socks_ll.box(2.45f, 3f, -0.4f, 2.7f, 4f, 0.4f, 0xFFE070A8);
+        c_thigh_socks_ll.box(2.5f, 2.8f, -1.2f, 2.65f, 4.2f, 1.2f, 0xFFFF8FC7);
+        CLOTHES.put("thigh_socks", new VoxelModel[]{null, null, null, null, c_thigh_socks_rl, c_thigh_socks_ll});
+
+        VoxelModel c_pleated_skirt_body = new VoxelModel();
+        c_pleated_skirt_body.box(-4.5f, 9.6f, -2.55f, 4.5f, 11f, 2.55f, 0xFFE070A8);
+        c_pleated_skirt_body.box(-0.6f, 9.8f, -2.7f, 0.6f, 10.8f, -2.55f, 0xFFF5F5F5);
+        c_pleated_skirt_body.child(0f, 11f, -3f, (c, o) -> { o[0] = (float) (-6 - Math.abs(c.step())*18 + c.bounce*0.05); });
+        c_pleated_skirt_body.box(-4.7f, 11f, -3f, 4.7f, 15.2f, -2.5f, 0xFFFF8FC7);
+        c_pleated_skirt_body.box(-3.85f, 11f, -3.05f, -3.15f, 15.2f, -2.5f, 0xFFE070A8);
+        c_pleated_skirt_body.box(-1.55f, 11f, -3.05f, -0.85f, 15.2f, -2.5f, 0xFFE070A8);
+        c_pleated_skirt_body.box(0.85f, 11f, -3.05f, 1.55f, 15.2f, -2.5f, 0xFFE070A8);
+        c_pleated_skirt_body.box(3.15f, 11f, -3.05f, 3.85f, 15.2f, -2.5f, 0xFFE070A8);
+        c_pleated_skirt_body.box(-4.7f, 14.4f, -3.06f, 4.7f, 15.2f, -2.44f, 0xFFFFFFFF);
+        c_pleated_skirt_body.end();
+        c_pleated_skirt_body.child(0f, 11f, 3f, (c, o) -> { o[0] = (float) (6 + Math.abs(c.step())*14 + c.swing*0.15 + c.bounce*0.05); });
+        c_pleated_skirt_body.box(-4.7f, 11f, 2.5f, 4.7f, 15.2f, 3f, 0xFFFF8FC7);
+        c_pleated_skirt_body.box(-3.85f, 11f, 2.5f, -3.15f, 15.2f, 3.05f, 0xFFE070A8);
+        c_pleated_skirt_body.box(-1.55f, 11f, 2.5f, -0.85f, 15.2f, 3.05f, 0xFFE070A8);
+        c_pleated_skirt_body.box(0.85f, 11f, 2.5f, 1.55f, 15.2f, 3.05f, 0xFFE070A8);
+        c_pleated_skirt_body.box(3.15f, 11f, 2.5f, 3.85f, 15.2f, 3.05f, 0xFFE070A8);
+        c_pleated_skirt_body.box(-4.7f, 14.4f, 2.44f, 4.7f, 15.2f, 3.06f, 0xFFFFFFFF);
+        c_pleated_skirt_body.end();
+        c_pleated_skirt_body.child(-5.2f, 11f, 0f, (c, o) -> { o[2] = (float) (7 + Math.abs(c.step())*6 + c.roll*0.1); });
+        c_pleated_skirt_body.box(-5.2f, 11f, -2.7f, -4.6f, 15.2f, 2.7f, 0xFFFF8FC7);
+        c_pleated_skirt_body.box(-5.25f, 14.4f, -2.7f, -4.55f, 15.2f, 2.7f, 0xFFFFFFFF);
+        c_pleated_skirt_body.end();
+        c_pleated_skirt_body.child(5.2f, 11f, 0f, (c, o) -> { o[2] = (float) (-7 - Math.abs(c.step())*6 + c.roll*0.1); });
+        c_pleated_skirt_body.box(4.6f, 11f, -2.7f, 5.2f, 15.2f, 2.7f, 0xFFFF8FC7);
+        c_pleated_skirt_body.box(4.55f, 14.4f, -2.7f, 5.25f, 15.2f, 2.7f, 0xFFFFFFFF);
+        c_pleated_skirt_body.end();
+        CLOTHES.put("pleated_skirt", new VoxelModel[]{null, c_pleated_skirt_body, null, null, null, null});
+
+        VoxelModel c_choker_head = new VoxelModel();
+        c_choker_head.box(-4.35f, -1.1f, -4.35f, 4.35f, -0.2f, 4.35f, 0xFF1A1A1F);
+        c_choker_head.child(0f, -0.2f, -4.45f, (c, o) -> { o[0] = (float) (-c.step()*8 - c.swing*0.15 - c.headPitch*0.6); o[2] = (float) (c.roll*0.3); });
+        c_choker_head.box(-0.15f, -0.2f, -4.55f, 0.15f, 0.6f, -4.4f, 0xFFC0C0C0);
+        c_choker_head.glow(-0.9f, 0.6f, -4.65f, -0.1f, 1.2f, -4.4f, 0xFFFF4D9A);
+        c_choker_head.glow(0.1f, 0.6f, -4.65f, 0.9f, 1.2f, -4.4f, 0xFFFF4D9A);
+        c_choker_head.glow(-0.6f, 1.2f, -4.65f, 0.6f, 1.6f, -4.4f, 0xFFFF4D9A);
+        c_choker_head.glow(-0.2f, 1.6f, -4.65f, 0.2f, 1.9f, -4.4f, 0xFFFF4D9A);
+        c_choker_head.end();
+        CLOTHES.put("choker", new VoxelModel[]{c_choker_head, null, null, null, null, null});
+
+        VoxelModel c_cat_hoodie_body = new VoxelModel();
+        c_cat_hoodie_body.box(-4.4f, -0.2f, -2.4f, 4.4f, 12.2f, 2.4f, 0xFFFFB3D9);
+        c_cat_hoodie_body.box(-4.45f, 11f, -2.45f, 4.45f, 12.25f, 2.45f, 0xFFFF8FC7);
+        c_cat_hoodie_body.box(-2.9f, 7f, -2.6f, 2.9f, 10.2f, -2.4f, 0xFFFF8FC7);
+        c_cat_hoodie_body.box(-2f, 7.4f, -2.65f, 2f, 7.8f, -2.6f, 0xFFE070A8);
+        c_cat_hoodie_body.child(-1.05f, 0.6f, -2.5f, (c, o) -> { o[0] = (float) (-Math.abs(c.step())*12 - c.swing*0.2); o[2] = (float) (c.roll*0.3); });
+        c_cat_hoodie_body.box(-1.2f, 0.6f, -2.55f, -0.9f, 4.4f, -2.45f, 0xFFFFFFFF);
+        c_cat_hoodie_body.box(-1.3f, 4.4f, -2.6f, -0.8f, 5f, -2.4f, 0xFFE070A8);
+        c_cat_hoodie_body.end();
+        c_cat_hoodie_body.child(1.15f, 0.6f, -2.5f, (c, o) -> { o[0] = (float) (-Math.abs(c.step())*12 - c.swing*0.2); o[2] = (float) (c.roll*0.3); });
+        c_cat_hoodie_body.box(1f, 0.6f, -2.55f, 1.3f, 4.4f, -2.45f, 0xFFFFFFFF);
+        c_cat_hoodie_body.box(0.9f, 4.4f, -2.6f, 1.4f, 5f, -2.4f, 0xFFE070A8);
+        c_cat_hoodie_body.end();
+        c_cat_hoodie_body.glow(-1.1f, 3f, -2.5f, 1.1f, 5f, -2.42f, 0xFFFFFFFF);
+        c_cat_hoodie_body.glow(-0.7f, 2.6f, -2.5f, -0.1f, 3f, -2.42f, 0xFFFFFFFF);
+        c_cat_hoodie_body.glow(0.1f, 2.6f, -2.5f, 0.7f, 3f, -2.42f, 0xFFFFFFFF);
+        c_cat_hoodie_body.child(0f, -0.5f, 2.6f, (c, o) -> { o[0] = (float) (c.swing*0.2 + c.bounce*0.2 + c.step()*3); });
+        c_cat_hoodie_body.box(-3.8f, -1.2f, 2.3f, 3.8f, 3f, 4.2f, 0xFFFFB3D9);
+        c_cat_hoodie_body.box(-3f, -0.6f, 4.2f, 3f, 2.4f, 4.5f, 0xFFFF8FC7);
+        c_cat_hoodie_body.box(-3.6f, -2.4f, 2.8f, -1.8f, -1.2f, 3.8f, 0xFFFFB3D9);
+        c_cat_hoodie_body.box(-3.2f, -3f, 2.9f, -2.4f, -2.4f, 3.7f, 0xFFFFB3D9);
+        c_cat_hoodie_body.box(-3.2f, -2.2f, 2.75f, -2.2f, -1.2f, 2.8f, 0xFFE070A8);
+        c_cat_hoodie_body.box(1.8f, -2.4f, 2.8f, 3.6f, -1.2f, 3.8f, 0xFFFFB3D9);
+        c_cat_hoodie_body.box(2.4f, -3f, 2.9f, 3.2f, -2.4f, 3.7f, 0xFFFFB3D9);
+        c_cat_hoodie_body.box(2.2f, -2.2f, 2.75f, 3.2f, -1.2f, 2.8f, 0xFFE070A8);
+        c_cat_hoodie_body.end();
+        VoxelModel c_cat_hoodie_ra = new VoxelModel();
+        c_cat_hoodie_ra.box(-3.4f, -2.4f, -2.4f, 1.4f, 8.6f, 2.4f, 0xFFFFB3D9);
+        c_cat_hoodie_ra.box(-3.45f, 8.6f, -2.45f, 1.45f, 10.2f, 2.45f, 0xFFFF8FC7);
+        VoxelModel c_cat_hoodie_la = new VoxelModel();
+        c_cat_hoodie_la.box(-1.4f, -2.4f, -2.4f, 3.4f, 8.6f, 2.4f, 0xFFFFB3D9);
+        c_cat_hoodie_la.box(-1.45f, 8.6f, -2.45f, 3.45f, 10.2f, 2.45f, 0xFFFF8FC7);
+        CLOTHES.put("cat_hoodie", new VoxelModel[]{null, c_cat_hoodie_body, c_cat_hoodie_ra, c_cat_hoodie_la, null, null});
+
     }
 
     private CosmeticModels() {}

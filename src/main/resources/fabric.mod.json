@@ -3,16 +3,24 @@
   "id": "cubedrip",
   "version": "${version}",
   "name": "CubeDrip Cosmetics",
-  "description": "3D kockás sapkák, kardkinézetek, hát-kiegészítők, aurák, saját táncok és mentett kinézetek — inventory stílusú menüvel. K = menü, B = tánckerék.",
-  "authors": ["CubeDrip"],
+  "description": "3D kockás sapkák fizikával, Femboy ruházat, hát-kiegészítők, aurák, saját táncok, mentett kinézetek és Discord/Telegram névjegy. K = menü, B = tánckerék, N = névjegy.",
+  "authors": [
+    "CubeDrip"
+  ],
   "license": "MIT",
   "icon": "assets/cubedrip/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.cubedrip.CubeDrip"],
-    "client": ["com.cubedrip.client.CubeDripClient"]
+    "main": [
+      "com.cubedrip.CubeDrip"
+    ],
+    "client": [
+      "com.cubedrip.client.CubeDripClient"
+    ]
   },
-  "mixins": ["cubedrip.mixins.json"],
+  "mixins": [
+    "cubedrip.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "~1.21.1",

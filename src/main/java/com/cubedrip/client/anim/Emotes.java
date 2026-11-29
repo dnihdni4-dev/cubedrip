@@ -120,6 +120,13 @@ public final class Emotes {
                 .key(36, k -> k.ra(-148, -26, 0).head(28, 0, 0).body(4, 0, 0).sharp())
                 .rest(46));
 
+        // ---------------------------------------------------------------- Szívecske (hurok)
+        reg(new Emote("heart_hands", 40, true)
+                .key(0, k -> k.ra(-158, -24, -4).la(-158, 24, 4).head(-8, 0, 10).body(0, 0, 3).ll(-6, 0, -3))
+                .key(10, k -> k.ra(-160, -26, -4).la(-160, 26, 4).head(-10, 8, 6).body(0, 4, 1).rootY(0.6f))
+                .key(20, k -> k.ra(-158, -24, -4).la(-158, 24, 4).head(-8, 0, -10).body(0, 0, -3).rl(-6, 0, 3))
+                .key(30, k -> k.ra(-160, -26, -4).la(-160, 26, 4).head(-10, -8, -6).body(0, -4, -1).rootY(0.6f)));
+
         // ---------------------------------------------------------------- Karácsonyi shuffle (hurok)
         reg(new Emote("xmas_shuffle", 24, true)
                 .key(0, k -> k.rl(0, 0, 16).ll(0, 0, 0).body(0, 0, -5).ra(-26, 0, 32).la(18, 0, -10)

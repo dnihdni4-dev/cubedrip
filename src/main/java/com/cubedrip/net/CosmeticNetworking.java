@@ -2,6 +2,7 @@ package com.cubedrip.net;
 
 import com.cubedrip.CubeDrip;
 import com.cubedrip.Loadout;
+import com.cubedrip.SocialProfile;
 import io.netty.buffer.ByteBuf;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.network.codec.PacketCodec;
@@ -65,7 +66,35 @@ public final class CosmeticNetworking {
         }
     }
 
+    /** Kliens -> szerver: a Discord/Telegram névjegyem. */
+    public record ProfileC2S(SocialProfile profile) implements CustomPayload {
+        public static final Id<ProfileC2S> ID = new Id<>(CubeDrip.id("profile_c2s"));
+        public static final PacketCodec<ByteBuf, ProfileC2S> CODEC =
+                SocialProfile.PACKET_CODEC.xmap(ProfileC2S::new, ProfileC2S::profile);
+
+        @Override
+        public Id<? extends CustomPayload> getId() {
+            return ID;
+        }
+    }
+
+    /** Szerver -> kliens: X játékos névjegye. */
+    public record ProfileS2C(UUID player, SocialProfile profile) implements CustomPayload {
+        public static final Id<ProfileS2C> ID = new Id<>(CubeDrip.id("profile_s2c"));
+        public static final PacketCodec<ByteBuf, ProfileS2C> CODEC = PacketCodec.tuple(
+                Uuids.PACKET_CODEC, ProfileS2C::player,
+                SocialProfile.PACKET_CODEC, ProfileS2C::profile,
+                ProfileS2C::new);
+
+        @Override
+        public Id<? extends CustomPayload> getId() {
+            return ID;
+        }
+    }
+
     public static void registerPayloads() {
+        PayloadTypeRegistry.playC2S().register(ProfileC2S.ID, ProfileC2S.CODEC);
+        PayloadTypeRegistry.playS2C().register(ProfileS2C.ID, ProfileS2C.CODEC);
         PayloadTypeRegistry.playC2S().register(LoadoutC2S.ID, LoadoutC2S.CODEC);
         PayloadTypeRegistry.playC2S().register(EmoteC2S.ID, EmoteC2S.CODEC);
         PayloadTypeRegistry.playS2C().register(LoadoutS2C.ID, LoadoutS2C.CODEC);

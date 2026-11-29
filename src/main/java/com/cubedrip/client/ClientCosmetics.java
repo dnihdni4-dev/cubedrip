@@ -3,7 +3,9 @@ package com.cubedrip.client;
 import com.cubedrip.Cosmetics;
 import com.cubedrip.CubeDrip;
 import com.cubedrip.Loadout;
+import com.cubedrip.SocialProfile;
 import com.cubedrip.net.CosmeticNetworking.LoadoutC2S;
+import com.cubedrip.net.CosmeticNetworking.ProfileC2S;
 import com.google.gson.*;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
@@ -17,32 +19,49 @@ import java.nio.file.Path;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** Kliens oldali állapot: saját kinézet, mások kinézete, mentett outfitek, kedvenc táncok. */
+/** Kliens oldali állapot: saját kinézet + névjegy, másoké, mentett outfitek, kedvenc táncok. */
 public final class ClientCosmetics {
 
-    public static final int OUTFIT_SLOTS = 5;
+    public static final int OUTFIT_SLOTS = 6;
     public static final int WHEEL_SLOTS = 8;
 
     public record Outfit(String name, Loadout loadout) {}
 
     private static final Map<UUID, Loadout> OTHERS = new ConcurrentHashMap<>();
+    private static final Map<UUID, SocialProfile> PROFILES = new ConcurrentHashMap<>();
     private static Loadout mine = Loadout.EMPTY;
+    private static SocialProfile myProfile = SocialProfile.EMPTY;
+    /** Menüben "próbafülke": rámutatva ideiglenesen ezt mutatja rajtad. */
+    private static Loadout preview = null;
     private static final Outfit[] OUTFITS = new Outfit[OUTFIT_SLOTS];
     private static final List<String> FAVORITES = new ArrayList<>();
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("cubedrip_cosmetics.json");
 
-    // ------------------------------------------------------------ lekérdezés
+    // ------------------------------------------------------------ kinézet
+
+    private static boolean isMe(UUID id) {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        return mc.player != null && id.equals(mc.player.getUuid());
+    }
 
     public static Loadout of(PlayerEntity player) {
-        MinecraftClient mc = MinecraftClient.getInstance();
-        if (mc.player != null && player.getUuid().equals(mc.player.getUuid())) return mine;
+        if (isMe(player.getUuid())) return preview != null ? preview : mine;
         return OTHERS.getOrDefault(player.getUuid(), Loadout.EMPTY);
+    }
+
+    public static Loadout loadoutOf(UUID id) {
+        if (isMe(id)) return preview != null ? preview : mine;
+        return OTHERS.getOrDefault(id, Loadout.EMPTY);
     }
 
     public static Loadout mine() {
         return mine;
+    }
+
+    public static void setPreview(Loadout l) {
+        preview = l;
     }
 
     public static void setMine(Loadout loadout) {
@@ -52,24 +71,54 @@ public final class ClientCosmetics {
     }
 
     public static void sendMine() {
-        if (MinecraftClient.getInstance().getNetworkHandler() != null && ClientPlayNetworking.canSend(LoadoutC2S.ID)) {
-            ClientPlayNetworking.send(new LoadoutC2S(mine));
-        }
+        if (MinecraftClient.getInstance().getNetworkHandler() == null) return;
+        if (ClientPlayNetworking.canSend(LoadoutC2S.ID)) ClientPlayNetworking.send(new LoadoutC2S(mine));
+        if (ClientPlayNetworking.canSend(ProfileC2S.ID)) ClientPlayNetworking.send(new ProfileC2S(myProfile));
     }
 
     public static void setOther(UUID id, Loadout loadout) {
-        MinecraftClient mc = MinecraftClient.getInstance();
-        if (mc.player != null && id.equals(mc.player.getUuid())) return; // magunkat helyben kezeljük
+        if (isMe(id)) return;
         OTHERS.put(id, loadout.sanitized());
+    }
+
+    // ------------------------------------------------------------ névjegy
+
+    public static SocialProfile profileOf(UUID id) {
+        if (isMe(id)) return myProfile;
+        return PROFILES.getOrDefault(id, SocialProfile.EMPTY);
+    }
+
+    public static SocialProfile myProfile() {
+        return myProfile;
+    }
+
+    public static void setMyProfile(SocialProfile p) {
+        myProfile = p.sanitized();
+        save();
+        if (MinecraftClient.getInstance().getNetworkHandler() != null && ClientPlayNetworking.canSend(ProfileC2S.ID)) {
+            ClientPlayNetworking.send(new ProfileC2S(myProfile));
+        }
+    }
+
+    public static void setOtherProfile(UUID id, SocialProfile p) {
+        if (isMe(id)) return;
+        PROFILES.put(id, p.sanitized());
     }
 
     public static void clearOthers() {
         OTHERS.clear();
+        PROFILES.clear();
     }
+
+    // ------------------------------------------------------------ outfitek / kedvencek
 
     public static Outfit outfit(int slot) {
         Outfit o = OUTFITS[slot];
         return o != null ? o : new Outfit("Kinézet " + (slot + 1), Loadout.EMPTY);
+    }
+
+    public static boolean outfitEmpty(int slot) {
+        return OUTFITS[slot] == null;
     }
 
     public static void saveOutfit(int slot, String name, Loadout loadout) {
@@ -82,6 +131,11 @@ public final class ClientCosmetics {
         OUTFITS[slot] = new Outfit(name, o.loadout());
     }
 
+    public static void deleteOutfit(int slot) {
+        OUTFITS[slot] = null;
+        save();
+    }
+
     public static List<String> favorites() {
         return FAVORITES;
     }
@@ -90,7 +144,6 @@ public final class ClientCosmetics {
         return FAVORITES.contains(id);
     }
 
-    /** @return false ha tele a kerék */
     public static boolean toggleFavorite(String id) {
         if (FAVORITES.remove(id)) {
             save();
@@ -128,6 +181,20 @@ public final class ClientCosmetics {
                             && FAVORITES.size() < WHEEL_SLOTS) FAVORITES.add(id);
                 }
             }
+            if (root.has("profile")) {
+                JsonObject p = root.getAsJsonObject("profile");
+                SocialProfile.Platform pl;
+                try {
+                    pl = SocialProfile.Platform.valueOf(str(p, "platform"));
+                } catch (IllegalArgumentException ex) {
+                    pl = SocialProfile.Platform.NONE;
+                }
+                myProfile = new SocialProfile(pl, str(p, "displayName"), str(p, "username"), str(p, "bio"),
+                        str(p, "link"), str(p, "tag1"), str(p, "tag2"), num(p, "status", 0),
+                        num(p, "banner", SocialProfile.EMPTY.banner()), num(p, "tag1Color", SocialProfile.EMPTY.tag1Color()),
+                        num(p, "tag2Color", SocialProfile.EMPTY.tag2Color()),
+                        p.has("premium") && p.get("premium").getAsBoolean()).sanitized();
+            }
         } catch (Exception e) {
             CubeDrip.LOG.warn("Nem sikerült beolvasni a cosmetics configot", e);
         }
@@ -150,6 +217,22 @@ public final class ClientCosmetics {
         JsonArray fav = new JsonArray();
         FAVORITES.forEach(fav::add);
         root.add("favorites", fav);
+
+        SocialProfile p = myProfile;
+        JsonObject pj = new JsonObject();
+        pj.addProperty("platform", p.platform().name());
+        pj.addProperty("displayName", p.displayName());
+        pj.addProperty("username", p.username());
+        pj.addProperty("bio", p.bio());
+        pj.addProperty("link", p.link());
+        pj.addProperty("tag1", p.tag1());
+        pj.addProperty("tag2", p.tag2());
+        pj.addProperty("status", p.status());
+        pj.addProperty("banner", p.banner());
+        pj.addProperty("tag1Color", p.tag1Color());
+        pj.addProperty("tag2Color", p.tag2Color());
+        pj.addProperty("premium", p.premium());
+        root.add("profile", pj);
         try {
             Files.writeString(FILE, GSON.toJson(root), StandardCharsets.UTF_8);
         } catch (IOException e) {
@@ -158,19 +241,27 @@ public final class ClientCosmetics {
     }
 
     private static Loadout readLoadout(JsonObject o) {
-        return new Loadout(str(o, "hat"), str(o, "sword"), str(o, "back"), str(o, "aura"));
+        return new Loadout(str(o, "hat"), str(o, "back"), str(o, "aura"), str(o, "clothes"));
     }
 
     private static JsonObject writeLoadout(JsonObject o, Loadout l) {
         o.addProperty("hat", l.hat());
-        o.addProperty("sword", l.sword());
         o.addProperty("back", l.back());
         o.addProperty("aura", l.aura());
+        o.addProperty("clothes", l.clothes());
         return o;
     }
 
     private static String str(JsonObject o, String key) {
         return o.has(key) && o.get(key).isJsonPrimitive() ? o.get(key).getAsString() : "";
+    }
+
+    private static int num(JsonObject o, String key, int def) {
+        try {
+            return o.has(key) ? o.get(key).getAsInt() : def;
+        } catch (Exception e) {
+            return def;
+        }
     }
 
     private ClientCosmetics() {}

@@ -8,14 +8,15 @@ import java.util.*;
  */
 public final class Cosmetics {
 
-    public enum Category { HAT, SWORD, BACK, AURA, EMOTE }
+    public enum Category { HAT, CLOTHING, BACK, AURA, EMOTE }
 
     public enum Rarity {
         COMMON("Gyakori", 0xFFB0B0B0),
         RARE("Ritka", 0xFF55AAFF),
         EPIC("Epikus", 0xFFC77DFF),
         LEGENDARY("Legendás", 0xFFFFAA00),
-        HOLIDAY("Karácsonyi", 0xFFFF5555);
+        HOLIDAY("Karácsonyi", 0xFFFF5555),
+        FEMBOY("Femboy", 0xFFFF7EC8);
 
         public final String label;
         public final int color;
@@ -47,26 +48,31 @@ public final class Cosmetics {
         add("propeller_cap", Category.HAT, "Propelleres sapka", "A propeller tényleg pörög!", Rarity.RARE);
         add("halo", Category.HAT, "Glória", "Lebegő, világító arany gyűrű.", Rarity.LEGENDARY);
         add("cat_ears", Category.HAT, "Cicafül", "Fekete cicafülek rózsaszín belsővel.", Rarity.COMMON);
-        add("headphones", Category.HAT, "Gamer fejhallgató", "Világító LED-es fejhallgató.", Rarity.RARE);
+        add("headphones", Category.HAT, "Gamer fejhallgató", "Párnázott fülek, mikrofon, villogó LED.", Rarity.RARE);
+        add("elf_hat", Category.HAT, "Manósapka", "Hosszú, lengő csúcs csilingelő csengővel.", Rarity.HOLIDAY);
+        add("bunny_ears", Category.HAT, "Nyuszifül", "Puha, lelógó fülek, minden lépésre ugrálnak.", Rarity.RARE);
+        add("frog_hat", Category.HAT, "Békasapka", "Kerek szemű, mosolygós béka a fejeden.", Rarity.EPIC);
 
-        // ---- Kardkinézetek (minden kardra érvényes) ----
-        add("candy_cane", Category.SWORD, "Cukorpálca", "Piros-fehér csíkos karácsonyi penge.", Rarity.HOLIDAY);
-        add("holly_blade", Category.SWORD, "Magyalpenge", "Sötétzöld penge piros bogyókkal.", Rarity.HOLIDAY);
-        add("frostbite", Category.SWORD, "Fagyharapás", "Jégből kovácsolt, hidegen csillogó penge.", Rarity.EPIC);
-        add("inferno", Category.SWORD, "Pokoltűz", "Izzó láva-penge.", Rarity.EPIC);
-        add("emerald_edge", Category.SWORD, "Smaragdél", "Csiszolt smaragd penge.", Rarity.RARE);
-        add("royal_gold", Category.SWORD, "Királyi arany", "Arany penge lila drágakővel.", Rarity.LEGENDARY);
-        add("void_blade", Category.SWORD, "Űrpenge", "Az End sötétjéből, lila izzással.", Rarity.LEGENDARY);
-        add("neon_katana", Category.SWORD, "Neon katana", "Cyber-stílusú vékony penge.", Rarity.EPIC);
-        add("wooden_toy", Category.SWORD, "Játékkard", "Festett fa kard. Ártalmatlannak tűnik...", Rarity.COMMON);
+        add("cat_headphones", Category.HAT, "Cicafüles fejhallgató", "Pink-fehér fejhallgató világító cicafülekkel.", Rarity.FEMBOY);
+        add("hair_bow", Category.HAT, "Nagy masni", "Óriási pink masni lengő szalagokkal.", Rarity.FEMBOY);
+
+        // ---- Ruházat (Femboy kollekció) ----
+        add("femboy_pink", Category.CLOTHING, "Femboy szett - pink", "Rakott szoknya, csíkos térdzokni és szíves choker.", Rarity.FEMBOY);
+        add("femboy_black", Category.CLOTHING, "Femboy szett - fekete", "Fekete szoknya, fekete-fehér térdzokni, choker.", Rarity.FEMBOY);
+        add("thigh_socks", Category.CLOTHING, "Csíkos térdzokni", "Pink-fehér csíkos térdzokni kis masnival.", Rarity.FEMBOY);
+        add("pleated_skirt", Category.CLOTHING, "Rakott szoknya", "Pink szoknya, ami minden lépésnél lebben.", Rarity.FEMBOY);
+        add("choker", Category.CLOTHING, "Szíves choker", "Fekete choker világító szív medállal.", Rarity.FEMBOY);
+        add("cat_hoodie", Category.CLOTHING, "Cicás kapucnis pulcsi", "Pink pulcsi cicafüles kapucnival és kenguruzsebbel.", Rarity.FEMBOY);
 
         // ---- Hát-kiegészítők ----
-        add("backpack", Category.BACK, "Kalandor hátizsák", "Bőr hátizsák zsebbel és pántokkal.", Rarity.COMMON);
-        add("angel_wings", Category.BACK, "Angyalszárnyak", "Fehér, lassan csapkodó szárnyak.", Rarity.LEGENDARY);
+        add("backpack", Category.BACK, "Kalandor hátizsák", "Bőr hátizsák hálózsákkal, kulacccsal és lengő kulcstartóval.", Rarity.COMMON);
+        add("angel_wings", Category.BACK, "Angyalszárnyak", "Háromsoros tollazat, lassan csapkodó szárnyak.", Rarity.LEGENDARY);
         add("dragon_wings", Category.BACK, "Sárkányszárnyak", "Bőrszárnyak csontos vázzal.", Rarity.EPIC);
-        add("santa_sack", Category.BACK, "Ajándékos zsák", "Tele ajándékkal - a Mikulás kölcsönadta.", Rarity.HOLIDAY);
-        add("jetpack", Category.BACK, "Jetpack", "Lobogó lánggal a fúvókákon.", Rarity.EPIC);
-        add("royal_cape", Category.BACK, "Királyi palást", "Lebegő bársony palást szőrmegallérral.", Rarity.RARE);
+        add("santa_sack", Category.BACK, "Ajándékos zsák", "Dagadó zsák masnis ajándékokkal - a Mikulás kölcsönadta.", Rarity.HOLIDAY);
+        add("jetpack", Category.BACK, "Jetpack", "Nyomásmérők, tömlők és lobogó láng a fúvókákon.", Rarity.EPIC);
+        add("royal_cape", Category.BACK, "Királyi palást", "Háromrészes, lobogó bársony palást hermelin gallérral.", Rarity.LEGENDARY);
+        add("teddy_pack", Category.BACK, "Macis hátizsák", "Plüssmaci, ami a hátadon kapaszkodik.", Rarity.RARE);
+        add("guitar", Category.BACK, "Gitár", "Akusztikus gitár szíjon - rocksztár mód.", Rarity.EPIC);
 
         // ---- Aurák (részecskék) ----
         add("snowfall", Category.AURA, "Hóesés", "Saját kis hófelhő a fejed felett.", Rarity.HOLIDAY);
@@ -91,6 +97,7 @@ public final class Cosmetics {
         add("sit", Category.EMOTE, "Leülés", "Leülsz a földre és pihensz.", Rarity.COMMON);
         add("chicken", Category.EMOTE, "Csirketánc", "Szárnycsapkodás és guggolás.", Rarity.EPIC);
         add("facepalm", Category.EMOTE, "Facepalm", "Amikor valaki lávába ugrik a gyémántokkal...", Rarity.COMMON);
+        add("heart_hands", Category.EMOTE, "Szívecske", "Szívet formálsz a kezeddel a fejed felett.", Rarity.FEMBOY);
         add("xmas_shuffle", Category.EMOTE, "Karácsonyi shuffle", "Ünnepi szökdelés jobbra-balra.", Rarity.HOLIDAY);
     }
 
