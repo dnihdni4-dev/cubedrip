@@ -9,14 +9,22 @@ jobs:
       - uses: actions/checkout@v4
       - name: Frissites kicsomagolasa
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          CHANGED=0
           if [ -f bundle.b64 ]; then
             base64 -d bundle.b64 | tar -xJ
             git rm -q bundle.b64
-            git rm -rq --ignore-unmatch src/main/resources/assets/cubedrip/models src/main/resources/assets/cubedrip/textures/item src/main/resources/assets/cubedrip/textures/gui/icon/tab/swords.png src/main/java/com/cubedrip/client/render/SwordSkins.java src/main/java/com/cubedrip/mixin/ItemRendererMixin.java
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            CHANGED=1
+          fi
+          if [ -f patch.py ]; then
+            python3 patch.py
+            git rm -q patch.py
+            CHANGED=1
+          fi
+          if [ "$CHANGED" = "1" ]; then
             git add -A
-            git commit -q -m "CubeDrip 1.1 kicsomagolva"
+            git commit -q -m "CubeDrip frissites alkalmazva"
             git push
           fi
       - uses: actions/setup-java@v4
