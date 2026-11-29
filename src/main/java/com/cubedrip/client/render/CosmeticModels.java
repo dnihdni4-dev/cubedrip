@@ -12,6 +12,7 @@ import java.util.Map;
 public final class CosmeticModels {
 
     private static final Map<String, VoxelModel> MODELS = new HashMap<>();
+    private static final Map<String, VoxelModel[]> CLOTHES = new HashMap<>();
 
     public static VoxelModel get(String id) {
         return MODELS.get(id);
@@ -24,7 +25,6 @@ public final class CosmeticModels {
     }
 
     /** Ruházat részei csontonként: 0 fej, 1 test, 2 jobb kar, 3 bal kar, 4 jobb láb, 5 bal láb. */
-    private static final Map<String, VoxelModel[]> CLOTHES = new HashMap<>();
 
     public static VoxelModel[] clothes(String id) {
         return CLOTHES.get(id);
